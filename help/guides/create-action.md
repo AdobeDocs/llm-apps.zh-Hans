@@ -1,9 +1,9 @@
 ---
 title: 从头开始创建操作
-description: 定义操作元数据，实施其处理程序，连接EDS小组件，对其进行测试，然后使用Adobe LLM应用程序进行部署。
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+description: 在Adobe LLM应用程序中定义操作，然后使用AI编码助手或手动构建其处理程序和EDS小组件，对其进行测试和部署。
+source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
 workflow-type: tm+mt
-source-wordcount: '1582'
+source-wordcount: '2431'
 ht-degree: 0%
 ---
 
@@ -17,21 +17,102 @@ ht-degree: 0%
 >
 >本指南假定您基本熟悉Adobe Edge Delivery Services (EDS)。 如果您是EDS新手，请先阅读[EDS开发人员教程](https://www.aem.live/developer/tutorial)和[浏览块](https://www.aem.live/docs/exploring-blocks)以了解要点（块、`decorate`函数和EDS项目结构），然后再连接构件。
 
-添加平台未创建的功能。 在[!DNL LLM Apps]中定义操作，在链接的存储库中编写其处理程序，并根据需要添加构件。
+添加平台未创建的功能。 在[!DNL LLM Apps]中定义操作，然后构建其处理程序，如果该操作显示可视化结果，则构建其小组件。
 
-**在本指南中：**&#x200B;了解如何定义操作、实施其处理程序以及连接可选小组件。 在本地测试该操作，部署应用程序，然后在支持的LLM平台上尝试该操作。
+**在本指南中：**&#x200B;了解如何使用AI编码助手构建新操作，该助手会为您编写和检查处理程序和小部件。 后面的部分将详细解释每个部分，以供查看或手动构建操作。
 
-对于您的第一个应用，从[基础结构设置](/help/guides/create-app.md)开始，然后[创建操作](/help/guides/creating-actions.md)。 创建操作指南介绍了从网站自动生成和手动创建的过程。
+对于您的第一个应用，从[创建您的应用](/help/guides/create-app.md)开始，然后[创建操作](/help/guides/creating-actions.md)。 创建操作指南介绍了从网站自动生成和手动创建的过程。
 
 ## 开始之前
 
 您需要：
 
-- 现有的LLM应用程序。
-- 链接的处理程序存储库。
-- 存储库的本地克隆及其依赖项已安装。
-- EDS项目（如果操作显示构件）。
-- 用于生产结果的清除API或数据源。
+- LLM应用程序。
+- 访问应用程序的处理程序和EDS存储库。 对于游乐场应用，[邀请您自己作为协作者](/help/guides/create-app.md#playground-repository-access)。
+
+## 操作如何组合
+
+一个操作最多包含四个部分，每个部分位于不同的位置：
+
+| 部分 | 它所在的位置 | 作用 |
+|---|---|---|
+| 操作元数据 | [!DNL LLM Apps] UI | 名称、代码标识符、描述、输入参数和构件设置。 LLM平台使用描述来确定何时调用操作。 |
+| 处理程序 | 处理程序存储库，`actions/<code-identifier>/index.js` | 在LLM平台调用操作时运行。 返回`content`中的文本和`structuredContent`中小组件的数据。 |
+| 构件块 | EDS存储库，`blocks/<code-identifier>/` | 在LLM平台内呈现处理程序的`structuredContent`。 |
+| 构件页面 | 您的EDS内容，已发布 | 包含块的页面。 其URL是操作的&#x200B;**[!UICONTROL 小组件URL]**。 |
+
+当用户的提示与操作匹配时，LLM平台将调用处理程序。 然后，它加载构件页面并将处理程序结果传递给块。 纯文本操作只需要元数据和处理程序。
+
+## 使用AI编码助手构建操作 {#build-with-ai}
+
+每个处理程序存储库在`.claude/skills/`中包含代理技能`llm-apps-action-author`。 Agent技能是AI编码助理为匹配任务加载的一组指令和脚本。 给定操作的代码标识符和输入参数，技能会指导助理：
+
+- 编写处理程序、其测试和示例输入。
+- 编写EDS小组件块，以便它完全读取处理程序返回的数据。
+- 运行检查：测试、lint以及处理程序与块之间的合同检查。
+- 告诉[!DNL LLM Apps]中剩余的步骤和您的EDS内容，并填写URL。
+
+要使用助手构建操作，请执行以下操作：
+
+1. 在[!DNL LLM Apps]中创建操作，如[创建操作元数据](#create-the-action-metadata)中所述。 记下其&#x200B;**[!UICONTROL 代码标识符]**&#x200B;和输入参数。 如果不确定如何描述操作，请在保存之前向助理寻求有关描述方面的帮助。
+1. 将处理程序存储库和EDS存储库克隆到相同的父文件夹中：
+
+   ```text
+   my-app/        ← handler repository
+   my-app-eds/    ← EDS repository
+   ```
+
+   该技能查找名称与处理程序存储库类似且后缀为`-eds`的EDS存储库。 否则，请在提示符下包含EDS存储库路径。
+
+1. 在AI编码助手中打开处理程序存储库。 如果该助理未自动从`.claude/skills/`加载技能，请用“读取`.claude/skills/llm-apps-action-author/SKILL.md`并关注它”开始提示。
+1. 输入一个提示符，该提示会命名代码标识符、输入参数、操作是否具有构件以及操作应该执行的操作。 请参阅以下示例。
+1. 查看更改和摘要。 然后完成助手列出的步骤：推送两个存储库，[发布构件页面](#publish-the-widget-page)，设置构件URL，以及[部署和测试](#deploy-and-test)。
+
+### 示例提示
+
+使用调用API的小组件执行操作：
+
+```text
+I created the action search-products in LLM Apps. Its parameters are category
+(string, optional) and query (string, optional). Implement the handler: call the
+product API whose origin is in the PRODUCT_API_ORIGIN app variable and return the
+matching products. Create its EDS widget block in ../my-app-eds that shows the
+products as cards.
+```
+
+占位符操作，首先尝试端到端流：
+
+```text
+I created the action savings-calculator with no parameters. Write a placeholder
+handler and a static EDS widget block for it.
+```
+
+纯文本操作：
+
+```text
+Implement the text-only action order-status. It takes order_id (string, required)
+and returns the order status as text. It has no widget.
+```
+
+尚不存在操作：
+
+```text
+I want an action that compares two products side by side. Walk me through creating
+it in LLM Apps, help me write its description, then implement it.
+```
+
+更改为现有操作：
+
+```text
+I added the parameter max_results (integer, optional) to search-products in
+LLM Apps. Update the handler, tests, and widget block.
+```
+
+>[!IMPORTANT]
+>
+>在合并生成的代码之前，请检查该代码，就像检查任何贡献一样。 助理会创建一个行之有效、经过测试的起点；生产行为，如API和最终构件设计的错误处理，由您负责。
+
+本指南的其余部分详细说明了每个步骤。 使用它可查看助理的工作，或手动构建操作。
 
 ## 规划操作
 
@@ -60,7 +141,7 @@ Widget: product cards
 
 将相关但不同的任务分开。 对于产品搜索和产品购买，请使用单独的操作，因为这两个任务具有不同的输入、风险和确认要求。
 
-## 创建操作元数据
+## 创建操作元数据 {#create-the-action-metadata}
 
 打开应用程序并选择&#x200B;**[!UICONTROL 操作]**，然后选择&#x200B;**[!UICONTROL 创建操作]**。
 
@@ -190,11 +271,11 @@ https://main--<repo>--<owner>.aem.live/<widget-page>
 
 ![创建新操作 — CSP配置包含资源、连接、框架、重定向和基本URI域列表](/help/assets/guide-create-action/widget-csp.png)
 
-如果EDS项目或构件页面尚不存在，请完成[自带EDS项目](/help/guides/bring-your-own-eds.md)，然后返回到操作。
+如果构件页面尚不存在，则暂时将模板URL留空。 在[发布构件页面](#publish-the-widget-page)后完成这些操作。
 
 ## 保存操作
 
-选择&#x200B;**[!UICONTROL 新建操作]**。 该操作将显示在带有&#x200B;**未部署**&#x200B;徽章的“操作”页面上。
+Select **[!UICONTROL 创建新操作]**。 该操作将显示在带有&#x200B;**未部署**&#x200B;徽章的“操作”页面上。
 
 保存将创建元数据，但操作仍需要处理程序。
 
@@ -388,21 +469,110 @@ npm run dev:local
 3. 验证`content`和`structuredContent`。
 4. 测试无效和空请求。
 
-## 连接并测试构件
+## 构建构件块 {#build-the-widget-block}
 
-如果操作具有构件：
+跳过此部分以进行纯文本操作。
 
-1. 使构件读取处理程序的`structuredContent`。
-2. 使用安全DOM API（如`textContent`）呈现外部值。
-3. 添加加载、清空和错误状态。
-4. 在本地预览EDS页面。
-5. 验证CSP、CORS和小部件URL。
+该构件是EDS存储库中的一个Edge Delivery Services块。 在操作的代码标识符之后命名块文件夹：
 
-查看[自带EDS项目](/help/guides/bring-your-own-eds.md)。
+```text
+blocks/
+└── search-products/
+    ├── search-products.js
+    └── search-products.css
+```
 
-## 部署和测试
+构件页面按此名称加载块，因此名称必须完全匹配。
 
-1. 提交并推送处理程序和小组件更改。
+该块导出标准EDS `decorate`函数。 在LLM平台中，构件脚本`aem-embed.js`传递一个桥接器作为第二个参数，块从`bridge.toolResult`中读取处理程序结果：
+
+```javascript
+// Sample data with the same shape as the handler's structuredContent.
+const PREVIEW_RESULT = {
+  products: [{ id: 'P-100', name: 'Product A', price: '$20' }],
+  total: 1
+};
+
+function render(block, data, isError) {
+  const products = Array.isArray(data?.products) ? data.products : [];
+  if (isError || products.length === 0) {
+    const message = document.createElement('p');
+    message.textContent = isError ? 'Product search is unavailable.' : 'No matching products were found.';
+    block.replaceChildren(message);
+    return;
+  }
+  const list = document.createElement('ul');
+  products.forEach((product) => {
+    const item = document.createElement('li');
+    item.textContent = `${product.name} – ${product.price}`;
+    list.append(item);
+  });
+  block.replaceChildren(list);
+}
+
+export default async function decorate(block, bridge) {
+  const live = bridge?.isConnected && bridge.hostContext?.preview !== true;
+  if (!live) {
+    render(block, PREVIEW_RESULT, false);
+    return;
+  }
+  const result = await bridge.toolResult;
+  render(block, result?.structuredContent, result?.isError);
+  bridge.autoResize(block);
+}
+```
+
+请遵循以下规则：
+
+- 读取处理程序在`structuredContent`中返回的相同属性名称。 处理程序在此返回`products`和`total`。
+- 将`PREVIEW_RESULT`与处理程序的实际结果保持相同的形状。 当未连接LLM平台时，预览会显示该值。
+- 在使用网桥之前检查`bridge?.isConnected`。 直接EDS页面视图没有连接的网桥，`toolResult`从不解析无网桥。
+- 显示空状态和错误状态，而不是空白构件。
+- 使用安全DOM API（如`textContent`）呈现外部值。 请勿将外部数据关联到HTML中。
+- 将块的CSS作用域设置为块类，例如`.search-products`。
+
+要预览块及其示例数据，请在EDS存储库中启动本地EDS服务器：
+
+```bash
+npx -y @adobe/aem-cli up
+```
+
+然后打开`http://localhost:3000/tools/widget-preview.html?block=search-products`。 生成的EDS项目包括此预览页面，它不需要内容页面。
+
+有关完整的Bridge API（如主机样式、跟进消息和调用其他操作），请参阅[自定义生成的构件](/help/guides/widgets.md)。
+
+## 发布构件页面 {#publish-the-widget-page}
+
+跳过此部分以进行纯文本操作。
+
+1. 提交块并将其推送到EDS存储库。 合并到`main`分支将发布块代码。
+1. 在EDS内容源中，为小组件创建一个页面。 生成的操作使用路径`/eds-widgets/<code-identifier>-demo`，例如`/eds-widgets/search-products-demo`。
+1. 向页面中添加一个表。 它的单个标题单元格是块名称，即代码标识符：
+
+   | search-product |
+   |---|
+   |   |
+
+1. 预览和发布页面。
+1. 验证将`.plain.html`附加到页面URL是否返回该页面，以及它是否包含`search-products`块。
+
+然后在[!DNL LLM Apps]中打开该操作并选择&#x200B;**[!UICONTROL LLM构件详细信息]**。 在&#x200B;**[!UICONTROL 模板URL]**&#x200B;下，输入：
+
+```text
+Script URL:
+https://main--<repo>--<owner>.aem.page/scripts/aem-embed.js
+
+Widget URL:
+https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
+```
+
+使用EDS站点提供页面的来源。 EDS站点名称可以与GitHub存储库和所有者名称不同。 将该源添加到&#x200B;**[!UICONTROL CSP配置]**&#x200B;连接和资源域，以及从中加载该构件的任何其他源。 Select **[!UICONTROL 保存更改]**。
+
+保存的小组件设置将在下次部署时生效。
+
+## 部署和测试 {#deploy-and-test}
+
+1. 提交并推送处理程序更改。 对于构件操作，请确认已合并块并已发布构件页面。
 2. [将应用程序](/help/guides/deploy-your-app.md)部署到暂存环境。
 3. 在[ChatGPT](/help/guides/test-in-chatgpt.md)或[Claude](/help/guides/test-in-claude.md)中测试应用程序。
 4. 使用与操作匹配的提示和不调用该操作的不相关提示验证操作选择。
