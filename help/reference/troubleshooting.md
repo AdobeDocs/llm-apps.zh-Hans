@@ -1,9 +1,9 @@
 ---
 title: Adobe LLM应用程序疑难解答
 description: 解决常见的基础架构、操作生成、处理程序、小组件、部署、身份验证和LLM平台连接问题。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1602'
+source-wordcount: '1674'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,8 @@ ht-degree: 0%
 
 | 症状 | 尝试什么 |
 |---------|-------------|
-| [!DNL LLM Apps]托管基础结构设置失败 | 在&#x200B;**设置失败**&#x200B;下读取错误，然后选择&#x200B;**重试**。 如果页面无法检查进度，请选择&#x200B;**再次检查**；后台将继续安装 |
+| 游乐场应用程序设置失败 | 读取&#x200B;**[!UICONTROL 安装程序未完成]**&#x200B;下的错误，然后选择&#x200B;**[!UICONTROL 重试]**。 如果页面无法检查进度，请选择&#x200B;**[!UICONTROL 再次检查]**；后台将继续安装。 如果显示&#x200B;**[!UICONTROL 您的应用程序未部署到暂存]**，请查看操作并自行部署应用程序。 查看[创建游乐场应用](/help/guides/create-app.md#playground-setup) |
+| **[!UICONTROL 检查网站]**&#x200B;无法访问该网站 | 确认该地址是不登录即加载的公共HTTPS网站，然后再次检查。 勾选框会像生成操作一样打开站点。 查看[创建游乐场应用](/help/guides/create-app.md#playground) |
 | 没有可用的AEM程序 | 请求管理员获取项目访问权限。 如果加载失败，请选择&#x200B;**重试加载程序** |
 | 新存储库不显示 | 将该存储库作为专用存储库添加到Cloud Manager程序，并等待其状态为&#x200B;**就绪**，然后重新打开该存储库列表。 不支持在Cloud Manager中由Adobe托管的存储库 |
 | 未链接Edge Delivery Services网站 | GitHub上未提供的Widget存储库必须通过Bring Your Own Git链接到Cloud Manager中的EDS站点。 链接它，然后再次选择&#x200B;**验证存储库**。 查看[自带Git](https://www.aem.live/developer/byo-git) |
@@ -27,7 +28,7 @@ ht-degree: 0%
 | AEM站点设置或访问验证失败（GitHub构件存储库） | 遵循[设置AEM站点访问](/help/guides/create-app.md#aem-site-access)。 对于新的代码同步安装，请完成其确认页向导。 对于现有站点，请保留安装，并请求站点管理员通过Adobe用户管理员授予您的AEM帐户`admin`访问权限。 确认代码同步涵盖构件存储库，然后选择&#x200B;**验证AEM设置** |
 | 需要DA写入权限 | 请求DA组织管理员授予LLM应用程序中使用的Adobe帐户对站点中所有内容的写入权限。 遵循[授予DA写入权限](/help/guides/create-app.md#da-write-access)，使用该帐户登录，然后选择&#x200B;**验证AEM设置**。 AEM站点角色不授予DA权限 |
 | 无法验证AEM或DA访问 | 请再次尝试&#x200B;**验证AEM安装程序**，以查看临时验证失败。 如果消息报告访问被拒绝，请在重试之前按照上述说明更正AEM或DA权限 |
-| 创建应用程序时没有生成操作 | 应用程序创建仅设置基础结构。 在应用程序页面上，选择&#x200B;**自动生成操作**，输入&#x200B;**您的网站**，然后选择&#x200B;**生成我的操作**。 查看[创建操作](/help/guides/creating-actions.md) |
+| 使用您自己的存储库创建应用程序时，不会生成操作 | 创建应用程序只会设置其存储库。 在应用程序页面上，选择&#x200B;**[!UICONTROL 自动生成操作]**，输入&#x200B;**[!UICONTROL 您的网站]**，然后选择&#x200B;**[!UICONTROL 生成我的操作]**。 请参阅[创建操作](/help/guides/creating-actions.md)。 游乐场应用程序自动生成操作 |
 | 操作仍在生成 | UI预计生成最多需要30分钟。 在操作页面上跟踪进度，或离开页面并稍后返回 |
 | 操作生成报告失败 | 确认该网站是通过HTTPS公开的，并且对于您自己的存储库，存储库访问权限仍然有效。 如果问题仍然存在，请与LLM应用程序团队联系，并提供显示的错误消息 |
 

@@ -1,9 +1,9 @@
 ---
 title: 自定义生成的操作处理程序
 description: 了解Adobe LLM应用程序处理程序合同，替换生成的示例数据，并使处理程序输出与其小部件保持一致。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '895'
+source-wordcount: '897'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ ht-degree: 0%
 
 ## 查找生成的处理程序
 
-打开[基础结构设置](/help/guides/create-app.md)期间连接的处理程序存储库。 如果您使用[!DNL LLM Apps]托管基础结构，请先请求代码访问权限，然后再继续。
+打开[创建应用程序](/help/guides/create-app.md)时连接的处理程序存储库。 对于Playground应用，[首先邀请您自己作为协作者](/help/guides/create-app.md#playground-repository-access)。
 
 ```text
 actions/

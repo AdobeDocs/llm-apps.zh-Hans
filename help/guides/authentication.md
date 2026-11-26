@@ -1,9 +1,9 @@
 ---
 title: 使用您自己的身份提供程序验证最终用户
 description: 为您的Adobe LLM应用程序启用最终用户身份验证，以便受支持的LLM平台在调用受保护的操作之前，将用户与您的身份提供程序登录。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2150'
+source-wordcount: '2151'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ ht-degree: 0%
 
 **在本指南中：**&#x200B;了解如何连接您的身份提供程序并选择需要登录的操作。 在您的处理程序中使用经过验证的身份，部署应用程序，并测试登录和受保护的操作。
 
-身份验证设置是一项高级任务。 首先完成[基础结构设置](/help/guides/create-app.md)、[创建操作](/help/guides/creating-actions.md)和[部署您的应用程序](/help/guides/deploy-your-app.md)。
+身份验证设置是一项高级任务。 首先完成[创建您的应用程序](/help/guides/create-app.md)、[创建操作](/help/guides/creating-actions.md)和[部署您的应用程序](/help/guides/deploy-your-app.md)。
 
 ## 工作原理
 
@@ -119,7 +119,7 @@ ht-degree: 0%
 
 选择&#x200B;**[!UICONTROL 需要对所有操作进行身份验证]**&#x200B;将&#x200B;**[!UICONTROL 无]**&#x200B;操作更改为&#x200B;**[!UICONTROL 必需]**，但保留已设置为&#x200B;**[!UICONTROL 可选]**&#x200B;的操作。 若要让每个操作都需要登录，请单独将任何剩余的&#x200B;**[!UICONTROL 可选]**&#x200B;行更改为&#x200B;**[!UICONTROL 必需]**。 清除该复选框会将所有操作都返回到&#x200B;**[!UICONTROL 无]**。
 
-完成后，选择&#x200B;**[!UICONTROL 保存]**。 身份验证模式和范围更改与应用程序级别设置一起保存。
+完成后，Select **[!UICONTROL 保存]**。 身份验证模式和范围更改与应用程序级别设置一起保存。
 
 >[!IMPORTANT]
 >

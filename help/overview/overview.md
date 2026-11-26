@@ -1,9 +1,9 @@
 ---
 title: Adobe LLM应用程序概述
 description: 了解什么是Adobe LLM应用程序、其工作方式以及如何开始构建应用程序。
-source-git-commit: 5a0959012e11cc46850cb5efd6e48e5258e54b0f
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '604'
+source-wordcount: '631'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 
 [!DNL Adobe LLM Apps]允许您的品牌在受支持的AI助理（如[!DNL ChatGPT]和[!DNL Claude]）内提供有用的操作，如产品发现、可用性检查或服务预订。
 
->[!VIDEO](https://video.tv.adobe.com/v/3504883/?captions=chi_hans&learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 您可以从[[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/)中打开[!DNL LLM Apps]或直接转到[experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps)。
 
@@ -47,7 +47,7 @@ LLM平台调用操作时运行的服务器端函数。 使用处理程序验证�
 
 ### 小组件 {#widgets-eds}
 
-随LLM回复一起显示的可视响应，如信息卡、轮盘或表格。 生成的构件是[!DNL Edge Delivery Services] (EDS)存储库中的块。 通过[!DNL LLM Apps]托管基础结构，Adobe可为您准备并托管存储库。 或者，连接您自己的存储库。
+随LLM回复一起显示的可视响应，如信息卡、轮盘或表格。 生成的构件是[!DNL Edge Delivery Services] (EDS)存储库中的块。 在“游乐场”应用程序中，Adobe会为您准备并托管存储库。 或者，连接您自己的存储库。
 
 ### MCP服务器
 
@@ -71,10 +71,10 @@ LLM平台调用操作时运行的服务器端函数。 使用处理程序验证�
 
 ## 开始使用 {#choose-your-journey}
 
-创建应用程序和创建其操作是单独的步骤：
+通过以下三个步骤构建应用程序：
 
-1. [设置基础结构](/help/guides/create-app.md)。 使用[!DNL LLM Apps]托管基础架构进行快速设置，或使用您自己的已添加到[!DNL Cloud Manager]的存储库。
-2. [创建您的操作](/help/guides/creating-actions.md)。 让平台分析您的网站并生成操作，或自行创建操作。
+1. [创建您的应用程序](/help/guides/create-app.md)。 Select **[!UICONTROL 尝试在Playground]**&#x200B;中获取从您的网站构建的现成测试应用，或&#x200B;**[!UICONTROL 创建LLM应用]**&#x200B;以使用添加到[!DNL Cloud Manager]中的您自己的存储库。
+2. [创建您的操作](/help/guides/creating-actions.md)。 游乐场应用程序会自动生成、审核其操作并将其部署到Stage。 对于您自己的存储库，让平台分析您的网站并生成操作，或自己创建操作。
 3. [部署和测试应用程序](/help/guides/deploy-your-app.md)。 审阅生成的工作，部署到暂存环境，并在支持的LLM平台中进行测试。
 
 自动生成为您提供了示例行为的起点。 在将应用提供给客户之前，请[将处理程序连接到系统](/help/guides/customize-handler.md)和[自定义小组件](/help/guides/widgets.md)。

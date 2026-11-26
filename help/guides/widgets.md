@@ -1,9 +1,9 @@
 ---
 title: 自定义生成的EDS小组件
 description: 了解和自定义由Adobe LLM应用程序自动创建的Edge Delivery Services构件。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1163'
+source-wordcount: '1165'
 ht-degree: 0%
 ---
 
@@ -25,7 +25,7 @@ ht-degree: 0%
 
 ## 查找生成的构件
 
-打开[基础结构设置](/help/guides/create-app.md)期间连接的EDS存储库。 如果您使用[!DNL LLM Apps]托管基础结构，请先请求代码访问权限，然后再继续。 每个生成的构件都是一个EDS块：
+在[创建应用程序](/help/guides/create-app.md)时打开连接的EDS存储库。 对于Playground应用，[首先邀请您自己作为协作者](/help/guides/create-app.md#playground-repository-access)。 每个生成的构件都是一个EDS块：
 
 ```text
 blocks/
