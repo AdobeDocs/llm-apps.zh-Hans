@@ -227,7 +227,7 @@ AEM站点角色不授予DA写入权限。 您不需要组织范围的写入权�
 
 ## 后续步骤
 
-- **游乐场应用：**[使用测试链接测试它](#use-the-playground)，然后[自定义处理程序](/help/guides/customize-handler.md)和[小组件](/help/guides/widgets.md)。
+- **游乐场应用：**&#x200B;[使用测试链接测试它](#use-the-playground)，然后[自定义处理程序](/help/guides/customize-handler.md)和[小组件](/help/guides/widgets.md)。
 - **使用您自己的存储库**&#x200B;继续执行[创建操作](/help/guides/creating-actions.md)以分析网站或自行创建操作。
 
 有关操作元数据、处理程序、小部件和已部署的MCP服务器之间的关系，请参阅[如何将应用程序连接在一起](/help/guides/app-architecture.md)。
