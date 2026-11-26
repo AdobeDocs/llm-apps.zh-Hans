@@ -1,10 +1,10 @@
 ---
 title: 创建您的应用程序
 description: 从您的网站在游乐场中创建一个Adobe LLM应用程序，或将您自己的存储库添加到Cloud Manager中。
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '2462'
-ht-degree: 1%
+source-wordcount: '2451'
+ht-degree: 0%
 ---
 
 # 创建您的应用程序 {#create-first-app}
@@ -29,7 +29,6 @@ LLM应用程序需要两个存储库（一个用于其操作处理程序，一�
 | 您提供 | 应用程序名称、网站URL、AEM程序和数据区域。 | 向[!DNL Cloud Manager]添加了两个存储库：一个应用程序名称和一个数据区域。 |
 | 存储库 | Adobe在[!DNL GitHub]上创建并托管这些服务器。 您可以邀请协作者加入这些团队。 | 您的存储库，位于[!DNL GitHub]、[!DNL GitHub Enterprise]、[!DNL GitLab]、[!DNL Bitbucket]或[!DNL Azure DevOps]。 |
 | 操作 | Adobe会分析您的网站、生成操作并审查这些操作，然后将应用程序自动部署到暂存环境（通常在30-40分钟内）。 | 您可以从应用程序页面开始生成操作，或自行创建操作，然后查看并部署它们。 |
-| 下一步 | [使用测试链接测试应用程序](#use-the-playground)。 | [创建操作](/help/guides/creating-actions.md)。 |
 
 UI将游乐场描述为沙盒环境：您的生产网站、应用程序和现有配置不会发生更改。 将Playground应用程序移动到您自己的存储库中尚不可用。 请参阅[移至您自己的存储库](#move-to-your-own-repositories)。
 
@@ -106,7 +105,7 @@ Adobe在[!DNL GitHub]上托管游乐场应用程序的存储库。 若要使用�
 
 - 访问应用程序将所属的[!DNL Cloud Manager]程序。
 - 两个存储库，一个用于操作处理程序，另一个用于小组件。 空存储库没有问题，包括仅包含自述文件的Git主机的存储库。
-- 两个存储库[都作为专用存储库添加到Cloud Manager](https://experienceleague.adobe.com/zh-hans/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)，所有权已验证，状态为&#x200B;**就绪**。 [!DNL Cloud Manager]必须能够向其写入；只读访问令牌不够。
+- 两个存储库[都作为专用存储库添加到Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)，所有权已验证，状态为&#x200B;**就绪**。 [!DNL Cloud Manager]必须能够向其写入；只读访问令牌不够。
 
 仅列出您自己托管的存储库。 不支持[!DNL Cloud Manager]中由Adobe托管的存储库。
 
@@ -228,7 +227,7 @@ AEM站点角色不授予DA写入权限。 您不需要组织范围的写入权�
 
 ## 后续步骤
 
-- **游乐场应用：**&#x200B;[使用测试链接测试它](#use-the-playground)，然后[自定义处理程序](/help/guides/customize-handler.md)和[小组件](/help/guides/widgets.md)。
+- **游乐场应用：**[使用测试链接测试它](#use-the-playground)，然后[自定义处理程序](/help/guides/customize-handler.md)和[小组件](/help/guides/widgets.md)。
 - **使用您自己的存储库**&#x200B;继续执行[创建操作](/help/guides/creating-actions.md)以分析网站或自行创建操作。
 
 有关操作元数据、处理程序、小部件和已部署的MCP服务器之间的关系，请参阅[如何将应用程序连接在一起](/help/guides/app-architecture.md)。
