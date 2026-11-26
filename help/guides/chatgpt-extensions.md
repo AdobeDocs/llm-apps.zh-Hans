@@ -124,7 +124,7 @@ Select **[!UICONTROL 编辑后保存更改]**。 要发布配置，请按照[部
 
 在&#x200B;**[!UICONTROL 显示模式]**&#x200B;下：
 
-1. 将模型&#x200B;]**启动时的**[!UICONTROL &#x200B;显示设置为`inline`、`fullscreen`或&#x200B;**[!UICONTROL 无首选项]**。
+1. 将模型&#x200B;**启动时的**&#x200B;显示设置为`inline`、`fullscreen`或&#x200B;**[!UICONTROL 无首选项]**。
 1. Select构件的&#x200B;**[!UICONTROL 支持的资源显示模式]**：内联、全屏或两者。 将这两个选项都保留为未选中状态以使用主机默认值。
 1. 选择&#x200B;**[!UICONTROL 初始资源显示]**。 如果选择支持的模式，则必须包括初始模式。
 
