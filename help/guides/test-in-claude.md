@@ -1,9 +1,9 @@
 ---
 title: 以Claude连接器测试您的LLM应用程序
 description: 从您的Adobe LLM应用程序MCP服务器URL创建一个Claude连接器，并在对话中进行测试。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '690'
+source-wordcount: '754'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,9 @@ ht-degree: 0%
 
 ## 计划要求
 
-使用远程MCP的自定义连接器可用于免费、Pro、Max、团队和企业计划。 免费帐户支持一个自定义连接器。 在“团队”和“企业”中，授权的所有者在成员连接到组织之前为其添加连接器。 企业自定义角色也可以授予该权限。
+使用远程MCP的定制连接器可用于免费、Pro、Max、Ultra、团队和企业计划。 免费帐户支持一个自定义连接器。 在“团队”和“企业”中，授权的所有者在成员连接到组织之前为其添加连接器。 企业自定义角色也可以授予该权限。
+
+**全局入口点**&#x200B;需要&#x200B;**具有[新Claude体验](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)的Pro、Max、Ultra、Team或Enterprise**；不可免费使用。
 
 有关计划和组织控制，请参阅[Claude当前的自定义连接器说明](https://claude.com/docs/connectors/custom/add-unlisted)。 远程MCP端点必须可从Claude的基础架构中访问，而不仅仅是从本地浏览器中访问。
 
@@ -36,7 +38,7 @@ ht-degree: 0%
 ## 添加自定义连接器
 
 1. 打开[自定义>连接器](https://claude.ai/customize/connectors)。 对于组织范围的连接器，授权所有者将改为打开[组织设置>连接器](https://claude.ai/admin-settings/connectors)。
-2. 为组织流程选择&#x200B;**[!UICONTROL 添加自定义连接器]**，或&#x200B;**[!UICONTROL 添加]** > **[!UICONTROL 自定义]** > **[!UICONTROL Web]**。
+2. Select **[!UICONTROL 添加自定义连接器]**，或者&#x200B;**[!UICONTROL 添加]** > **[!UICONTROL 自定义]** > **[!UICONTROL Web]**&#x200B;组织流程。
 3. 如果需要，请输入连接器名称，并粘贴完整的HTTPS MCP服务器URL。
 4. 如果对话框包含多个步骤，请选择&#x200B;**[!UICONTROL 继续]**&#x200B;并查看检测到的身份验证设置：
    - 已禁用身份验证的公共应用的&#x200B;**[!UICONTROL 无法登录]**。
@@ -60,7 +62,7 @@ ht-degree: 0%
 ## 测试连接器
 
 1. 开始新聊天。
-2. 在消息框中选择&#x200B;**+**（或类型`/`），将鼠标悬停在&#x200B;**[!UICONTROL 连接器]**&#x200B;上，然后打开您为此对话添加的连接器。
+2. 消息框中的Select **+**（或类型`/`），将鼠标悬停在&#x200B;**[!UICONTROL 连接器]**&#x200B;上，然后打开您为此对话添加的连接器。
 3. 提出与生成的操作之一匹配的问题。 例如：*给我看点咖啡。*
 
 验证：
@@ -71,6 +73,8 @@ ht-degree: 0%
 - 构件控件按预期工作。
 
 对于混合身份验证，请首先在不登录的情况下调用公共操作。 然后，调用受保护的操作，完成登录提示，并确认相同的请求随后会成功。 测试缺少权限以及无效的输入。
+
+如果您在&#x200B;**[!UICONTROL ChatGPT扩展]**&#x200B;中配置了&#x200B;**全局**&#x200B;入口点，请在连接应用程序后测试直接从&#x200B;**[!UICONTROL 项目]**&#x200B;中打开。 克劳德仅识别全局入口点的相同`openai/`元数据。 查看[入口点配置和测试](/help/guides/chatgpt-extensions.md#test-global-thread)。
 
 更改应用程序后，重新部署并重复受影响的测试。 如果需要更改连接器的已保存身份验证设置，[!DNL Claude]可能需要您移除并重新添加连接器。
 
