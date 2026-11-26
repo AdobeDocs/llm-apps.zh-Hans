@@ -1,9 +1,9 @@
 ---
 title: 操作和构件字段
 description: Adobe LLM应用程序中操作元数据、参数、小组件、CSP和权限的字段定义。
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1173'
+source-wordcount: '1197'
 ht-degree: 2%
 ---
 
@@ -125,15 +125,15 @@ ht-degree: 2%
 
 ## ChatGPT扩展字段 {#chatgpt-extension-fields}
 
-这些可选设置仅限ChatGPT；它们不配置Claude或其他LLM平台。 可用性因ChatGPT客户端而异。 有关要求和步骤，请参阅[配置ChatGPT扩展](/help/guides/chatgpt-extensions.md)。
+这些可选设置使用OpenAI扩展元数据。 全局入口点也在[!DNL Claude]中使用`openai/`相同的元数据和配置；此兼容性不会扩展到此部分中的其他设置。 可用性因主机和客户端而异。 有关要求和步骤，请参阅[配置ChatGPT扩展](/help/guides/chatgpt-extensions.md)。
 
 ### 入口点和操作图标
 
-入口点需要构件。 为同一小部件选择“全局”、“线程”和“文件”的任意组合，或保持全部未选中。 Global和Thread在没有输入的情况下调用操作；File仅提供`file`对象。 其他所需输入内容会阻止相应的入口点正常工作。 如果文件与“全局”或“线程”组合，`file`必须是可选的。
+入口点需要构件。 Select为同一小组件提供全局、线程和文件的任意组合，或保持全部未选中。 Global和Thread在没有输入的情况下调用操作；File仅提供`file`对象。 其他所需输入内容会阻止相应的入口点正常工作。 如果文件与“全局”或“线程”组合，`file`必须是可选的。
 
 | 字段 | 描述 |
 |---|---|
-| **用户可以打开此应用的地方** | 全局（导航中的全屏）、线程（对话端内容选项卡）和文件（用于匹配文件扩展名的自定义查看器）的复选框。 可以选择多种类型 |
+| **用户可以打开此应用的地方** | 全局（从ChatGPT导航或克劳德工件直接打开）、线程（ChatGPT对话端内容选项卡）和文件（用于匹配ChatGPT中文件扩展名的自定义查看器）的复选框。 可以选择多种类型 |
 | **图标URL** | 由其入口点共享的可选操作图标。 接受HTTP(S) URL或数据URI；首选公共HTTPS图像URL。 更改或清除URL会替换任何保存的图标变体 |
 | **文件扩展名** | 文件入口点至少有一个扩展名，如`.csv`。 忽略时，编辑器将添加前导点 |
 

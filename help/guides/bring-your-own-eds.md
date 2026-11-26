@@ -2,10 +2,10 @@
 title: 自带Edge Delivery Services项目
 description: 将现有Adobe Edge Delivery Services项目连接到Adobe LLM Apps操作。
 hidefromtoc: true
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '900'
-ht-degree: 2%
+source-wordcount: '901'
+ht-degree: 1%
 ---
 
 # 自带EDS项目 {#bring-your-own-eds}
@@ -14,7 +14,7 @@ ht-degree: 2%
 >
 >所有AEM Sites Cloud Service客户都可以使用LLM应用程序来开发和管理自己的应用程序。 计数开始后，每个应用程序调用都将计入客户的AEM Sites内容请求。 Adobe将在计数生效之前公告计数率和开始日期。
 
-使用本指南连接兼容的现有Edge Delivery Services (EDS)项目或向您自己创建的操作添加构件。 现有项目是可选的。 如果您设置自己的基础结构，则默认路径从两个空存储库开始，平台在[基础结构设置](/help/guides/create-app.md)期间初始化这两个存储库。
+使用本指南连接兼容的现有Edge Delivery Services (EDS)项目或向您自己创建的操作添加构件。 现有项目是可选的。 如果您使用自己的存储库，则默认路径从两个空存储库开始，当您[创建应用程序](/help/guides/create-app.md#your-own-repositories)时，平台将初始化这两个存储库。
 
 如果平台自动创建了小组件，请改为遵循[自定义生成的小组件](/help/guides/widgets.md)。 生成的项目已包含此处所述的SDK文件、块、内容和操作配置。
 
@@ -166,7 +166,7 @@ https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
 
 将示例替换为上面验证的工作站点原点和页面。 使用最低权限配置CSP域和浏览器权限。 对于连接（如页面片段获取）和资源（如块脚本和样式），必须允许EDS源。 仅当小组件要求时才添加其他源。
 
-选择&#x200B;**[!UICONTROL 保存更改]**，然后重新部署到正在测试的环境。 在部署之前，保存的构件配置不会更新正在运行的MCP服务器。
+Select **[!UICONTROL 保存更改]**，然后重新部署到您正在测试的环境。 在部署之前，保存的构件配置不会更新正在运行的MCP服务器。
 
 有关字段定义，请参阅[操作和小组件字段](/help/reference/reference-docs.md)。
 

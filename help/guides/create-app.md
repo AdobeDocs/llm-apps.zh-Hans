@@ -1,75 +1,103 @@
 ---
-title: 基础架构设置
-description: 使用由Adobe LLM应用程序管理的基础架构或您自己的已添加到Cloud Manager的存储库来创建一个LLM应用程序。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+title: 创建您的应用程序
+description: 从您的网站在游乐场中创建一个Adobe LLM应用程序，或将您自己的存储库添加到Cloud Manager中。
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '1947'
-ht-degree: 1%
+source-wordcount: '2451'
+ht-degree: 0%
 ---
 
-# 基础架构设置 {#create-first-app}
+# 创建您的应用程序 {#create-first-app}
 
 >[!IMPORTANT]
 >
 >所有AEM Sites Cloud Service客户都可以使用LLM应用程序来开发和管理自己的应用程序。 计数开始后，每个应用程序调用都将计入客户的AEM Sites内容请求。 Adobe将在计数生效之前公告计数率和开始日期。
 
-基础架构是应用程序的技术基础：存储其代码的存储库，以及运行其操作处理程序并将其构件交付给用户的服务。
+LLM应用程序需要两个存储库（一个用于其操作处理程序，一个用于其小组件），以及运行它们的服务。 如[概述](/help/overview/overview.md#key-concepts)中所述，**操作处理程序**&#x200B;执行一项任务，如查找产品，而&#x200B;**小组件**&#x200B;在对话中将结果显示为交互式体验。 [!DNL Adobe I/O Runtime]运行已部署的处理程序，[!DNL Edge Delivery Services]提供小组件。
 
-如[概述](/help/overview/overview.md#key-concepts)中所述，**操作处理程序**&#x200B;执行一项任务，如查找产品，而&#x200B;**小组件**&#x200B;在对话中将结果显示为交互式体验。
+**在本指南中：**&#x200B;了解如何在游乐场和您自己的存储库之间进行选择，以及如何使用每个选项创建应用程序。 然后，测试Playground应用程序，或继续[为具有您自己的存储库的应用程序创建操作](/help/guides/creating-actions.md)。
 
-[!DNL LLM Apps]将处理程序和小组件源代码存储在两个不同的存储库中：
+## 选择创建应用程序的方式 {#choose-option}
 
-- **操作存储库** — 包含服务器端处理程序及其测试。
-- **小组件存储库** — 包含交互式小组件的代码和样式。
+打开[Adobe LLM应用程序](https://experience.adobe.com/llm-apps)。 欢迎页面提供了两种创建应用程序的方法：
 
-例如，产品搜索处理程序可检索匹配的产品，其小组件将它们显示为产品卡。 存储库存储该代码；Adobe I/O Runtime运行已部署的处理程序，Edge Delivery Services提供构件。
+![欢迎页面 — 创建LLM应用程序并在游乐场中尝试；红色轮廓标记两个选项](/help/assets/guide-infrastructure/create-options.png)
 
-安装向导会准备这些存储库，并连接应用程序所需的服务。 从以下两个选项中选择一个：
-
-- **[!DNL LLM Apps]托管基础结构**&#x200B;是快速入门的方法。 Adobe会为您的操作处理程序和构件创建和托管存储库，因此您无需自行设置存储库。
-- **您自己的存储库**&#x200B;将您应用程序的代码保留在您拥有的存储库中，已添加到[!DNL Cloud Manager]。 它们可以托管在[!DNL GitHub]、[!DNL GitHub Enterprise]、[!DNL GitLab]、[!DNL Bitbucket]或[!DNL Azure DevOps]上。 该平台会使用所需的项目文件初始化空存储库，因此您无需预先准备操作或构件代码。
-
-**在本指南中：**&#x200B;了解如何选择基础结构选项并使用安装向导创建您的应用程序。 安装后，继续[创建操作](/help/guides/creating-actions.md)。
-
-创建应用程序不会&#x200B;**生成**&#x200B;开始操作。 从应用程序页面单独开始生成操作。
-
-## 打开创建应用程序向导
-
-打开[Adobe LLM应用程序](https://experience.adobe.com/llm-apps)。 从欢迎页面中，选择&#x200B;**[!UICONTROL 开始使用]**。 如果您已经打开了应用程序，请使用应用程序选择器并选择&#x200B;**[!UICONTROL 新建应用程序]**。
-
-**[!UICONTROL 创建LLM应用程序]**&#x200B;向导以&#x200B;**[!UICONTROL 开始使用]**&#x200B;开始。 选择如何设置技术环境。
-
-![创建您的LLM应用程序 — 开始使用让我们处理它并使用我的Cloud Manager设置；红色的大纲标记了自己的存储库选项](/help/assets/guide-infrastructure/setup-choice.png)
-
-| 基础架构选项 | 在向导中选择 | 它的含义 |
+| | **[!UICONTROL 在游乐场尝试]** | **[!UICONTROL 创建LLM应用程序]** |
 |---|---|---|
-| **[!DNL LLM Apps]托管基础结构** | **[!UICONTROL 让我们处理它]** | Adobe可为您的应用程序创建和管理存储库及连接的服务。 可应请求访问代码。 |
-| **您自己的存储库** | **[!UICONTROL 使用我的Cloud Manager设置]** | 您选择两个添加到[!DNL Cloud Manager]的存储库：一个用于操作处理程序，另一个用于小组件。 如果它们是空的，则平台会初始化它们。 |
+| 使用它可以 | 使用从您的网站构建的可立即测试的应用程序，在几分钟内探索体验。 | 在您拥有的存储库中构建应用程序。 |
+| 您提供 | 应用程序名称、网站URL、AEM程序和数据区域。 | 向[!DNL Cloud Manager]添加了两个存储库：一个应用程序名称和一个数据区域。 |
+| 存储库 | Adobe在[!DNL GitHub]上创建并托管这些服务器。 您可以邀请协作者加入这些团队。 | 您的存储库，位于[!DNL GitHub]、[!DNL GitHub Enterprise]、[!DNL GitLab]、[!DNL Bitbucket]或[!DNL Azure DevOps]。 |
+| 操作 | Adobe会分析您的网站、生成操作并审查这些操作，然后将应用程序自动部署到暂存环境（通常在30-40分钟内）。 | 您可以从应用程序页面开始生成操作，或自行创建操作，然后查看并部署它们。 |
 
-这两个选项都支持以后自动生成操作。 这两个选项都不需要手动编写操作。
+UI将游乐场描述为沙盒环境：您的生产网站、应用程序和现有配置不会发生更改。 将Playground应用程序移动到您自己的存储库中尚不可用。 请参阅[移至您自己的存储库](#move-to-your-own-repositories)。
 
-## 使用[!DNL LLM Apps]托管基础结构 {#adobe-managed-infrastructure}
+## 创建游乐场应用程序 {#playground}
 
-使用此选项可让Adobe为您的应用程序设置和管理存储库和连接的服务。 您不需要自己创建存储库或安装[!DNL GitHub]应用。
+1. 在欢迎页面上，选择&#x200B;**[!UICONTROL 在游乐场中尝试]**。 您也可以在具有您自己的存储库的应用程序页面上，从&#x200B;**您的应用程序**&#x200B;旁边的菜单中选择&#x200B;**[!UICONTROL 创建游乐场应用程序]**。
+1. 输入&#x200B;**[!UICONTROL LLM应用名称]**。 使用标识品牌或体验的名称，如&#x200B;*Frescopa Coffee*。
+1. 输入代表您品牌的产品、服务或客户任务的公共网站的&#x200B;**[!UICONTROL 网站URL]**，例如`https://frescopa.coffee/`。 平台会分析此网站以生成应用程序的操作。 使用您有权分析的网站。
+1. Select **[!UICONTROL 检查网站]**。 该平台在打开网站时采用与生成期间相同的方式，最多可能需要一分钟。 **[!UICONTROL 我们访问您的网站后继续。]** 显示。 如果检查报告无法访问网站，请更正地址并再次检查。
+1. 在&#x200B;**[!UICONTROL 谁可以管理此应用程序？]**&#x200B;下，选择一个AEM程序。 在该项目中具有AEM开发人员角色的用户可以创建和部署应用程序。 您的AEM项目未发生更改。
+1. 在&#x200B;**[!UICONTROL 应用程序分析数据区域]**&#x200B;下，选择&#x200B;**[!UICONTROL 美国(US)]**&#x200B;或&#x200B;**[!UICONTROL 欧洲(EU)]**。
+1. Select **[!UICONTROL 创建应用程序]**。
 
-1. 选择&#x200B;**[!UICONTROL 让我们处理它]**。
-2. 选择&#x200B;**[!UICONTROL 下一步]**。
-3. 完成[应用详细信息](#app-details)。
-4. 选择&#x200B;**[!UICONTROL 创建应用程序]**。
+![创建您的LLM应用程序 — 使用应用程序名称、已检查的网站URL、AEM程序和数据区域创建游乐场应用程序详细信息；红色的大纲标记网站URL并检查网站](/help/assets/guide-infrastructure/playground-app-details.png)
 
-在Adobe准备存储库并连接构件站点时，应用程序页面显示&#x200B;**[!UICONTROL 正在设置您的应用程序]**。 UI指示设置通常需要1-2分钟时间；操作、测试和部署在设置准备就绪之前不可用。
+>[!IMPORTANT]
+>
+>创建应用程序后，无法更改AEM程序和应用程序分析数据区域。 区域可确定应用程序Application Insights数据存储的位置。
 
-![应用程序设置 — Adobe正在准备应用程序基础结构](/help/assets/guide-infrastructure/provisioning.png)
+要离开而不创建应用程序，请选择&#x200B;**[!UICONTROL 取消]**，然后选择&#x200B;**[!UICONTROL 放弃]**。
 
-如果安装程序失败，请读取错误并选择&#x200B;**[!UICONTROL 重试]**。 如果页面无法检查进度，安装程序将在后台继续；请选择&#x200B;**[!UICONTROL 再次检查]**&#x200B;以重新连接。
+### 等待游乐场准备就绪 {#playground-setup}
 
-安装完成后，继续执行[创建操作](/help/guides/creating-actions.md)。
+应用程序页面显示&#x200B;**[!UICONTROL 我们正在使用当前阶段设置您的游乐场]**，从设置工作区并生成操作到生成测试环境。 设置通常需要30-40分钟。 您可以离开页面；后台将继续进行设置。
 
-## 使用您自己的存储库 {#your-own-repositories}
+在安装过程中，平台：
 
-选择&#x200B;**[!UICONTROL 使用我的Cloud Manager设置]**，然后选择&#x200B;**[!UICONTROL 下一步]**。 此路径包含四个向导步骤：
+1. 创建应用程序的存储库并连接构件站点。
+1. 分析网站并确定应用程序的客户任务。
+1. 生成操作：元数据、带测试的处理程序和小部件。
+1. 审查生成的操作并将应用程序部署到暂存环境。
 
-**开始→用操作基础结构设置→Widget基础结构设置→应用程序详细信息。**
+如果安装程序失败，请阅读&#x200B;**[!UICONTROL 安装程序未完成]**&#x200B;下的消息，然后选择&#x200B;**[!UICONTROL 重试]**。 如果页面无法检查进度，安装程序将在后台继续；请选择&#x200B;**[!UICONTROL 再次检查]**。 如果页面显示&#x200B;**[!UICONTROL 您的应用程序未部署到暂存环境]**，请[自行查看操作](/help/guides/creating-actions.md#review-generated-actions)和[部署应用程序](/help/guides/deploy-your-app.md)。
+
+>[!IMPORTANT]
+>
+>生成的处理程序使用您网站中的代表性示例数据。 游乐场不会将您的应用程序连接到生产API、实时库存、付款服务或预订系统。
+
+### 使用游乐场 {#use-the-playground}
+
+安装完成后，应用程序页面显示&#x200B;**您的启动项路径**&#x200B;和&#x200B;**如何使用游乐场**：
+
+![游乐场应用程序页面 — 您的启动路径、测试环境链接、生成的带有构件预览的操作和部署；红色轮廓标记复制URL、管理操作和部署](/help/assets/guide-infrastructure/playground-home.png)
+
+1. **测试您的应用程序并与队友共享链接。** Select **[!UICONTROL 复制URL]**&#x200B;以复制&#x200B;**[!UICONTROL 测试环境]**&#x200B;链接，即应用程序的暂存MCP服务器URL。 使用该插件在[ChatGPT](/help/guides/test-in-chatgpt.md)或[Claude](/help/guides/test-in-claude.md)中测试应用程序，并与您的团队共享。 Select **[!UICONTROL 请参阅准则]**&#x200B;以了解测试指南。
+1. **检查我们为您创建的操作和小组件。** 每个信息卡都会显示一个操作及其小组件的预览。 Select **[!UICONTROL 管理操作]**&#x200B;以打开操作、编辑操作或添加新操作。 请参阅[查看生成的操作](/help/guides/creating-actions.md#review-generated-actions)。
+1. **自定义应用并部署更改。** 更改处理程序存储库中的业务逻辑或构件存储库中的UI，然后选择&#x200B;**[!UICONTROL 部署]**。 Select **[!UICONTROL 自定义指南]**&#x200B;以获取帮助。 请参阅[自定义生成的处理程序](/help/guides/customize-handler.md)和[自定义生成的构件](/help/guides/widgets.md)。
+
+### 在游乐场存储库中工作 {#playground-repository-access}
+
+Adobe在[!DNL GitHub]上托管游乐场应用程序的存储库。 若要使用它们，请打开应用程序的&#x200B;**[!UICONTROL 设置]**，然后打开&#x200B;**[!UICONTROL 常规]**。 在&#x200B;**[!UICONTROL 存储库访问]**&#x200B;下：
+
+1. 输入&#x200B;**[!UICONTROL GitHub用户名]**。 协作者不需要属于您的组织。
+1. 在&#x200B;**[!UICONTROL 访问]**&#x200B;下，选择&#x200B;**[!UICONTROL 可以编辑]**&#x200B;或&#x200B;**[!UICONTROL 可以查看]**。
+1. Select **[!UICONTROL 邀请]**。
+
+![应用程序设置 — 存储库部分包含屏蔽的存储库名称，存储库访问包含概述的GitHub用户名、访问和邀请控件](/help/assets/guide-infrastructure/playground-repository-access.png)
+
+每个邀请都会提供对两个存储库的访问权限。 一个应用程序最多可以有10个协作者。 上面的&#x200B;**[!UICONTROL 存储库]**&#x200B;部分列出了存储库；在创建应用程序后无法更改这些存储库。
+
+### 移至您自己的存储库 {#move-to-your-own-repositories}
+
+**您的启动项路径**&#x200B;通过&#x200B;**迁移**、**提交到平台**&#x200B;和&#x200B;**上线**&#x200B;继续。 将Playground应用程序迁移到您自己的存储库尚不可用。 若要移动到您现在拥有的存储库，请[创建具有您自己的存储库的应用程序](#your-own-repositories)；该平台仍会从您的网站生成其操作。 您还可以联系AEM支持部门以获取有关移动应用程序的帮助。
+
+## 创建具有您自己的存储库的应用程序 {#your-own-repositories}
+
+在欢迎页面上，选择&#x200B;**[!UICONTROL 创建LLM应用程序]**。 您也可以在具有您自己的存储库的应用程序页面上，从&#x200B;**您的应用程序**&#x200B;旁的菜单中选择&#x200B;**[!UICONTROL 创建新应用程序]**。 **[!UICONTROL 创建LLM应用程序]**&#x200B;向导包含三个步骤：
+
+**操作基础结构设置→Widget基础结构设置→应用程序详细信息。**
 
 [!DNL LLM Apps]使用您的Adobe帐户通过[!DNL Cloud Manager]访问您的存储库。 您未安装[!DNL GitHub]应用。
 
@@ -104,7 +132,7 @@ ht-degree: 1%
 
 1. 在&#x200B;**[!UICONTROL Cloud Manager项目]**&#x200B;下，选择包含操作存储库的项目。
 2. 在&#x200B;**[!UICONTROL Cloud Manager存储库]**&#x200B;下，选择操作存储库。 如果缺少该列表，请在[!DNL Cloud Manager]中添加它并&#x200B;**[!UICONTROL 转到Cloud Manager]**，然后刷新该列表。
-3. 选择&#x200B;**[!UICONTROL 验证存储库]**。 验证使用Adobe LLM应用程序样板初始化空存储库。 现有存储库必须包含兼容的操作项目。
+3. Select **[!UICONTROL 验证存储库]**。 验证使用Adobe LLM应用程序样板初始化空存储库。 现有存储库必须包含兼容的操作项目。
 4. 显示&#x200B;**[!UICONTROL 存储库已验证]**&#x200B;时，选择&#x200B;**[!UICONTROL 下一步]**。
 
 ![操作基础结构设置 — 已选择Cloud Manager项目和存储库，已验证存储库](/help/assets/guide-infrastructure/action-repository.png)
@@ -115,13 +143,13 @@ ht-degree: 1%
 
 小组件是附加到操作的可选可视化响应，例如产品卡或预订表单。 Edge Delivery Services (EDS)从使用您的小组件存储库的站点为它们提供服务。
 
-1. 在&#x200B;**[!UICONTROL 构件源]**&#x200B;下，选择&#x200B;**[!UICONTROL 手动选择构件存储库]**。
+1. 在&#x200B;**[!UICONTROL 构件源]**&#x200B;下，手动选择&#x200B;**[!UICONTROL Select构件存储库]**。
 
-   ![构件基础设施设置 — 手动选择构件存储库的构件源](/help/assets/guide-infrastructure/widget-source.png)
+   ![构件基础设施设置 — 手动使用Select构件存储库的构件源](/help/assets/guide-infrastructure/widget-source.png)
 
 2. 在&#x200B;**[!UICONTROL Cloud Manager程序]**&#x200B;下，选择包含小组件存储库的程序。 它可能与操作存储库的程序不同。
 3. 在&#x200B;**[!UICONTROL Edge Delivery Services存储库]**&#x200B;下，选择小组件存储库。 请勿选择操作存储库。
-4. 选择&#x200B;**[!UICONTROL 验证存储库]**。 验证使用AEM样板初始化空存储库。 现有存储库必须是兼容的EDS项目。
+4. Select **[!UICONTROL 验证存储库]**。 验证使用AEM样板初始化空存储库。 现有存储库必须是兼容的EDS项目。
 
 后续操作取决于构件存储库的托管位置。
 
@@ -131,7 +159,7 @@ ht-degree: 1%
 
 ![构件基础架构设置 — Cloud Manager已验证构件存储库并将其同步到Edge Delivery Services站点](/help/assets/guide-infrastructure/widget-repository.png)
 
-[!DNL Cloud Manager]将存储库的代码同步到该站点，因此您不需要AEM代码同步。 选择&#x200B;**[!UICONTROL 下一步]**。
+[!DNL Cloud Manager]将存储库的代码同步到该站点，因此您不需要AEM代码同步。 Select **[!UICONTROL 下一步]**。
 
 如果验证报告未链接任何站点，请使用&#x200B;**自带Git**&#x200B;将存储库链接到[!DNL Cloud Manager]中的EDS站点，然后再次验证。 查看[自带Git](https://www.aem.live/developer/byo-git)。
 
@@ -141,7 +169,7 @@ ht-degree: 1%
 
 ##### 设置AEM站点访问 {#aem-site-access}
 
-**新安装：**&#x200B;选择&#x200B;**[!UICONTROL 安装AEM代码同步]**&#x200B;并授予它访问构件存储库的权限。 完成安装确认页面上的安装向导，将自己添加为站点管理员。
+**新安装：** Select **[!UICONTROL 安装AEM代码同步]**，并授予它访问构件存储库的权限。 完成安装确认页面上的安装向导，将自己添加为站点管理员。
 
 **现有EDS站点：**&#x200B;保留AEM Code Sync安装，并确认它涵盖所选的Widget存储库。 要求现有站点管理员在`https://tools.aem.live/tools/user-admin/index.html/?org=<org>&site=<site>`打开AEM用户管理员，并添加具有`admin`角色的Adobe帐户。 您无需重新安装“代码同步”。
 
@@ -176,14 +204,12 @@ AEM站点角色不授予DA写入权限。 您不需要组织范围的写入权�
 
 ## 输入应用程序详细信息 {#app-details}
 
-两个基础结构选项均已完成，并显示&#x200B;**[!UICONTROL 应用详细信息]**。
-
-![应用程序详细信息 — 输入的LLM应用程序名称、Cloud Manager存储库中的AEM程序集以及Application Insights数据区域](/help/assets/guide-infrastructure/app-details.png)
+最后一个向导步骤是&#x200B;**[!UICONTROL 应用详细信息]**。
 
 1. 输入&#x200B;**[!UICONTROL LLM应用名称]**。 使用标识品牌或体验的名称，如&#x200B;*Frescopa Coffee*。
-2. 选择应用程序所属的&#x200B;**[!UICONTROL AEM程序]**。 如果您只能访问一个程序，向导会自动选择该程序。 对于您自己的存储库，项目是操作存储库的项目，不能在此处更改。
+2. 在&#x200B;**[!UICONTROL 谁可以管理此应用程序？]**&#x200B;下，向导将显示操作存储库的程序。 此处不能更改。
 3. 在&#x200B;**[!UICONTROL 应用程序分析数据区域]**&#x200B;下，选择&#x200B;**[!UICONTROL 美国(US)]**&#x200B;或&#x200B;**[!UICONTROL 欧洲(EU)]**。
-4. 选择&#x200B;**[!UICONTROL 创建应用程序]**。
+4. Select **[!UICONTROL 创建应用程序]**。
 
 >[!IMPORTANT]
 >
@@ -191,7 +217,7 @@ AEM站点角色不授予DA写入权限。 您不需要组织范围的写入权�
 
 如果没有可用的AEM程序，请咨询您的管理员以获取访问权限。 如果加载程序失败，请选择&#x200B;**[!UICONTROL 重试加载程序]**。
 
-向导会在创建后打开应用程序页面。 使用[!DNL LLM Apps]托管基础结构，等待基础结构设置完成后再继续。
+向导会在创建后打开应用程序页面。 创建应用程序&#x200B;**不会**&#x200B;生成启动操作；请从应用程序页面启动它。
 
 要稍后检查存储库，请打开应用程序的&#x200B;**[!UICONTROL 设置]**。 **[!UICONTROL 存储库]**&#x200B;部分显示每个存储库的程序和名称，对于使用自带Git的小组件存储库，显示其EDS网站和来源。 创建应用程序后，无法更改存储库。
 
@@ -199,8 +225,9 @@ AEM站点角色不授予DA写入权限。 您不需要组织范围的写入权�
 
 之前使用Adobe LLM应用程序[!DNL GitHub]应用程序创建的应用程序将继续使用其现有存储库。
 
-## 下一步：创建操作
+## 后续步骤
 
-您的应用程序现在具有基础架构，但尚未生成任何操作。 继续执行[创建操作](/help/guides/creating-actions.md)以分析网站或选择手动创建操作。
+- **游乐场应用：**&#x200B;[使用测试链接测试它](#use-the-playground)，然后[自定义处理程序](/help/guides/customize-handler.md)和[小组件](/help/guides/widgets.md)。
+- **使用您自己的存储库**&#x200B;继续执行[创建操作](/help/guides/creating-actions.md)以分析网站或自行创建操作。
 
 有关操作元数据、处理程序、小部件和已部署的MCP服务器之间的关系，请参阅[如何将应用程序连接在一起](/help/guides/app-architecture.md)。

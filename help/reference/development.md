@@ -1,9 +1,9 @@
 ---
 title: 本地处理程序开发和测试
 description: Adobe LLM应用程序的处理程序项目结构、本地服务器命令、MCP测试和单元测试。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '677'
+source-wordcount: '680'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,7 @@ ht-degree: 0%
 - npm。
 - 链接处理程序存储库的本地克隆。
 
-对于[!DNL LLM Apps]托管基础结构，在遵循此参考之前请求存储库访问权限。 本地处理程序执行不需要Adobe凭据，但受保护的上游服务仍需要其自身的授权访问权限。
+对于Playground应用，[请邀请您自己作为协作者](/help/guides/create-app.md#playground-repository-access)，然后再关注此参考。 本地处理程序执行不需要Adobe凭据，但受保护的上游服务仍需要其自身的授权访问权限。
 
 ## 项目结构
 

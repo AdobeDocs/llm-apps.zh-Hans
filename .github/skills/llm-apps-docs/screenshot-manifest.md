@@ -1,13 +1,13 @@
 ---
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2314'
+source-wordcount: '2435'
 ht-degree: 1%
 ---
 # 屏幕快照清单
 
 使用浏览器自动化捕获这些状态
-[屏幕截图.md](screenshots.md)。 选择与文章相关的检查点；
+[屏幕截图.md](screenshots.md)。 Select与文章相关的检查点；
 此清单未授权资源创建、生成、审批或
 部署。
 
@@ -15,7 +15,7 @@ ht-degree: 1%
 在`help/assets/`下清理的PNG。 在以下情况下，保持文件名处于稳定状态：
 正在刷新图像。
 
-## 基础架构设置
+## 创建您的应用程序
 
 文章： `/help/guides/create-app.md`
 
@@ -23,15 +23,24 @@ ht-degree: 1%
 
 | 文件名 | 状态和有用上下文 | 建议的替换文本 |
 |---|---|---|
-| `setup-choice.png` | 开始使用&#x200B;**让我们处理它**&#x200B;和&#x200B;**使用我的Cloud Manager设置**， callout on the own-repository选项 | 创建您的LLM应用程序 — 开始使用让我们处理它并使用我的Cloud Manager设置 |
-| `action-repository.png` | 已选择Cloud Manager项目和存储库，**已验证存储库** | 操作基础设施设置 — 已选择Cloud Manager项目和存储库 |
-| `widget-source.png` | 包含&#x200B;**手动选择构件存储库的构件源** （Cloud Manager EDS标记为即将推出） | 构件基础设施设置 — 构件源 |
+| `create-options.png` | 欢迎页面标头，带有&#x200B;**创建LLM应用程序**&#x200B;和&#x200B;**在游乐场尝试**&#x200B;及其说明；蒙版问候语；两个按钮上的标注 | 欢迎页面 — 创建LLM应用程序并在游乐场中尝试 |
+| `playground-app-details.png` | 游乐场&#x200B;**应用程序详细信息**&#x200B;对话框：夹具名称，公共网站，**我们到达您的网站。**，未选择程序；在网站URL上标注，并检查网站。 以后放弃 | 使用选中的网站URL创建您的LLM应用程序 — 游乐场应用程序详细信息 |
+| `playground-home.png` | 设置后的游乐场应用程序页面：您的启动路径、测试环境、生成的操作信息卡、部署。 测试环境URL已屏蔽；在复制URL上标注、管理操作、部署 | 游乐场应用程序页面 — 测试链接、生成的操作和部署 |
+| `playground-repository-access.png` | 设置>常规：存储库（名称被掩盖）和存储库访问权限，并列出邀请行；未发送邀请 | 应用程序设置 — 存储库访问权限 |
+| `action-repository.png` | 已选择Cloud Manager项目和存储库，**已验证存储库** （已裁剪向导标头） | 操作基础设施设置 — 已选择Cloud Manager项目和存储库 |
+| `widget-source.png` | 手动包含&#x200B;**Select小组件存储库的小组件源** （Cloud Manager EDS标记为即将推出；向导标题已裁切） | 构件基础设施设置 — 构件源 |
 | `widget-repository.png` | 非GitHub构件存储库已验证，**Edge Delivery Services站点**&#x200B;注释 | 构件基础设施设置 — 已验证构件存储库及其链接的EDS站点 |
-| `app-details.png` | 应用程序名称，从存储库设置的AEM程序， Application Insights数据区域 | 应用程序详细信息 — 名称、AEM项目和应用程序分析数据区域 |
 | `settings-repositories.png` | 设置>包含Cloud Manager存储库信息卡和链接站点的存储库 | 应用程序设置 — “存储库”部分 |
-| `provisioning.png` | 正在设置已批准的LLM应用程序 | 应用程序设置 — Adobe正在准备基础架构 |
 
-上次捕获（除`provisioning.png`和`da-write-permissions.png`之外）： 2026-11-13，暂存
+上次捕获`create-options.png`、`playground-app-details.png`、`playground-home.png`和
+`playground-repository-access.png`： 2026-11-26，Stage Unified中的本地UI （`main`位于cd2e7ba）
+Shell (`experience-stage.adobe.com`)，Frescopa游乐场设备应用程序。 尚未在生产环境中验证。
+未捕获： Playground设置进度页面（需要创建应用程序）和自己的存储库
+**应用详细信息**&#x200B;步骤（需要存储库验证）。
+
+早期捕获，旧的四步向导标头从`action-repository.png`和
+`widget-source.png`于2026-11-26：
+2026-11-13，赛段
 (`experience-stage.adobe.com/llm-apps`)、GitLab操作和带有带来的Widget存储库
 自己的Git。 程序、存储库、站点和源值被遮罩；红色轮廓是标注。
 未捕获： GitHub构件路径（安装AEM代码同步，验证AEM设置）。 尚未

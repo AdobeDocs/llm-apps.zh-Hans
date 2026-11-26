@@ -1,9 +1,9 @@
 ---
 title: 配置ChatGPT扩展
-description: 配置仅限ChatGPT的入口点、操作图标、显示首选项和作者提及，以及要求和疑难解答。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+description: 配置ChatGPT扩展，包括Claude也支持的全局入口点，以及要求和疑难解答。
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1724'
+source-wordcount: '1891'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 >
 >所有AEM Sites Cloud Service客户都可以使用LLM应用程序来开发和管理自己的应用程序。 计数开始后，每个应用程序调用都将计入客户的AEM Sites内容请求。 Adobe将在计数生效之前公告计数率和开始日期。
 
-**这些是仅限ChatGPT的扩展。** 它们未在[!DNL Claude]或其他LLM平台中配置功能。 您的应用程序仍然可以通过其标准操作和构件在这些平台上工作。
+这些设置使用OpenAI扩展元数据，并在&#x200B;**[!UICONTROL ChatGPT扩展]**&#x200B;中配置。 **全局入口点也在[!DNL Claude]**&#x200B;中使用相同的`openai/`元数据；不需要单独的配置。 此兼容性仅适用于全局入口点，而不适用于线程或文件入口点、显示首选项、作者提及或本指南中的其他ChatGPT小部件功能。
 
 使用&#x200B;**[!UICONTROL ChatGPT扩展]**&#x200B;让用户直接打开您的应用程序，将其保留在对话旁边，查看支持的文件，或在撰写消息时查找项目。
 
@@ -28,11 +28,7 @@ ht-degree: 0%
 - 现有的LLM应用程序、编辑其操作的权限以及任务的工作操作。
 - 已发布的用于直接打开或查看文件的构件。 纯文本操作可以提供提及搜索，但不能提供入口点。
 - `@adobe/llm-apps-runtime` 1.3.0，对于小组件功能，`@adobe/llmapps-sdk` 0.2.1或更高版本支持。 需要时，请您的应用程序维护者确认这两个版本并更新提供的构件脚本。
-- 连接的应用程序以及支持所选扩展的客户端。
-
->[!IMPORTANT]
->
->可用性因客户端而异。 文件入口点为&#x200B;**仅桌面**；作者提及内容需要&#x200B;**桌面或工作浏览器**。 OpenAI的Web支持列不包括经典[!DNL ChatGPT]。 在测试之前检查[平台支持](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support)。
+- 连接的应用程序和兼容的客户端。 对于[!DNL ChatGPT]，请检查[平台支持](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support)。
 
 >[!IMPORTANT]
 >
@@ -42,11 +38,11 @@ ht-degree: 0%
 
 1. 打开您的应用程序并选择&#x200B;**[!UICONTROL 操作]**。
 1. 打开要配置的操作。
-1. 选择&#x200B;**[!UICONTROL ChatGPT扩展]**&#x200B;选项卡。
+1. Select **[!UICONTROL ChatGPT扩展]**&#x200B;选项卡。
 
 在创建操作期间也可以使用该选项卡。 本指南使用已审阅的现有操作。
 
-编辑后选择&#x200B;**[!UICONTROL 保存更改]**。 要发布配置，请按照[部署您的应用程序](/help/guides/deploy-your-app.md)和[刷新ChatGPT连接](/help/guides/test-in-chatgpt.md#refresh-after-app-changes)操作。
+Select **[!UICONTROL 编辑后保存更改]**。 要发布配置，请按照[部署您的应用程序](/help/guides/deploy-your-app.md)，然后[刷新ChatGPT连接](/help/guides/test-in-chatgpt.md#refresh-after-app-changes)或按照[Claude连接器测试说明](/help/guides/test-in-claude.md)操作。
 
 ## 选择用户打开您的应用程序的位置 {#configure-entrypoints}
 
@@ -61,7 +57,7 @@ ht-degree: 0%
 
    | 类型 | 结果 |
    |---|---|
-   | **[!UICONTROL 全局]** | 从导航中打开目录全屏 |
+   | **[!UICONTROL 全局]** | 直接从ChatGPT导航或克劳德工件中打开目录 |
    | **[!UICONTROL 线程]** | 将目录作为对话旁边的选项卡打开 |
    | **[!UICONTROL 文件]** | 在自定义查看器中打开匹配文件 |
 
@@ -72,13 +68,13 @@ ht-degree: 0%
 
 ![ChatGPT扩展 — 为Home操作选择了全局和线程，文件未选中，共享的可选图标URL](/help/assets/guide-chatgpt-extensions/global-thread-entrypoints.png)
 
-**预期结果：**&#x200B;从全局导航中打开目录，或作为“线程”的对话端选项卡。
+**预期结果：**&#x200B;在[!DNL ChatGPT]或[!DNL Claude]中直接打开全局编录，或在[!DNL ChatGPT]中打开会话端选项卡。
 
 ### 从导航或对话中打开 {#test-global-thread}
 
 以下用户提供的屏幕截图说明&#x200B;**Home**&#x200B;仪表板而不是目录示例。 导航和菜单的位置可能因客户端而异。
 
-对于&#x200B;**全局**，请打开导航菜单，然后选择您应用程序的入口点。 在此示例中，入口点为&#x200B;**Home**。
+在&#x200B;**[!DNL ChatGPT]**&#x200B;中，对于&#x200B;**全局**，打开导航菜单，然后选择您应用程序的入口点。 在此示例中，入口点为&#x200B;**Home**。
 
 ![导航菜单打开且“主页”突出显示为全局入口点的Full ChatGPT窗口](/help/assets/guide-chatgpt-extensions/global-entrypoint-menu.png)
 
@@ -90,11 +86,31 @@ ht-degree: 0%
 
 ![侧栏已打开ChatGPT窗口，对话模糊，旁边打开了Home仪表板](/help/assets/guide-chatgpt-extensions/thread-entrypoint-open.png)
 
+>[!IMPORTANT]
+>
+>[!DNL Claude]还支持使用相同`openai/`元数据的&#x200B;**全局入口点**。 无需单独的配置。
+
+需要&#x200B;**具有[新Claude体验](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)的Claude Pro、Max、Ultra、Team或Enterprise**；不可免费。
+
+要在&#x200B;**[!DNL Claude]**&#x200B;中打开全局入口点，请执行以下操作：
+
+1. [将您的应用程序连接到Claude](/help/guides/test-in-claude.md#add-the-custom-connector)。
+1. 侧栏中的Select **[!UICONTROL 项目]**。 在&#x200B;**[!UICONTROL 新建一些内容]**&#x200B;下，选择您应用程序的入口点。 根据需要滚动该行。
+1. 或者，选择侧边栏中&#x200B;**[!UICONTROL 工件]**&#x200B;旁边的&#x200B;**+**，然后从菜单中选择入口点。 在此示例中，在连接的应用程序&#x200B;**测试llm应用程序**&#x200B;下选择&#x200B;**主页**。
+
+![克劳德工件菜单显示连接的测试llm应用程序连接器的主全局入口点](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-menu.png)
+
+**预期结果：**&#x200B;主页小部件直接在[!DNL Claude]中打开，没有提示或输入参数。
+
+![Claude显示从全局入口点打开的Home仪表板，其中主机为Claude且处于全屏显示模式](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-open.png)
+
 ### 在应用程序中打开支持的文件 {#file-entrypoint}
+
+文件入口点需要[!DNL ChatGPT]桌面。
 
 对于已准备的CSV目录查看器：
 
-1. 选中&#x200B;**[!UICONTROL 文件]**&#x200B;复选框，选择&#x200B;**[!UICONTROL 添加扩展名]**，然后输入`.csv`。 将每个受支持的扩展添加到其自己的字段中。
+1. Select **[!UICONTROL 文件]**&#x200B;复选框，选择&#x200B;**[!UICONTROL 添加扩展名]**，然后输入`.csv`。 将每个受支持的扩展添加到其自己的字段中。
 1. 在&#x200B;**[!UICONTROL 操作详细信息]** > **[!UICONTROL 输入参数]**&#x200B;下，确认名为`file`且接受`name`和`resourceUri`的&#x200B;**对象**&#x200B;参数。 如果没有`file`参数，则选择“文件”将添加可选的对象输入；请检查任何现有的定义。 不需要其他输入。 如果还选择了“全局”或“线程”，则保留`file`为可选选项。
 1. 在支持的桌面客户端中，使用您的应用程序打开一个非敏感的`.csv`文件。
 
@@ -109,7 +125,7 @@ ht-degree: 0%
 在&#x200B;**[!UICONTROL 显示模式]**&#x200B;下：
 
 1. 将模型&#x200B;**启动时的**&#x200B;显示设置为`inline`、`fullscreen`或&#x200B;**[!UICONTROL 无首选项]**。
-1. 选择构件的&#x200B;**[!UICONTROL 支持的资源显示模式]**：内联、全屏或两者。 将这两个选项都保留为未选中状态以使用主机默认值。
+1. Select构件的&#x200B;**[!UICONTROL 支持的资源显示模式]**：内联、全屏或两者。 将这两个选项都保留为未选中状态以使用主机默认值。
 1. 选择&#x200B;**[!UICONTROL 初始资源显示]**。 如果选择支持的模式，则必须包括初始模式。
 
 这些是首选项；[!DNL ChatGPT]选择最终演示文稿。 全屏不创建侧面板选项卡：请为此使用线程入口点。
@@ -121,6 +137,8 @@ ht-degree: 0%
 ## 让人们在编辑器中查找资源 {#composer-mentions}
 
 通过作者提及，用户可在编写消息时搜索和选择目录项。 使用已返回可选搜索结果的操作。
+
+使用[!DNL ChatGPT]桌面或工作浏览器，而不是经典[!DNL ChatGPT] Web。
 
 1. 打开搜索操作并选择&#x200B;**[!UICONTROL 操作详细信息]**。
 1. 确认名为`query`的&#x200B;**String**&#x200B;输入接受空文本，不含其他必需输入。
@@ -151,7 +169,7 @@ SDK还支持特定于ChatGPT的深层链接、扩展选择上下文、可编辑�
 | 如果您的小组件提供 | 尝试 |
 |---|---|
 | 指向项目的链接 | 打开链接，并确认显示目标产品 |
-| 选择上下文 | 选择非敏感产品并询问相关问题 |
+| 选择上下文 | Select是一款不敏感的产品，您可以询问相关问题 |
 | 草稿或新对话控件 | 确认消息在预期位置打开，且草稿未自动提交 |
 
 基本构件消息传送和其他标准SDK API并非仅限ChatGPT。 询问您的维护者您的小组件实施了哪些扩展；请参阅[SDK文档](https://www.npmjs.com/package/@adobe/llmapps-sdk)。
@@ -166,7 +184,7 @@ SDK还支持特定于ChatGPT的深层链接、扩展选择上下文、可编辑�
 
 | 您所看到的内容 | 要做什么 |
 |---|---|
-| 缺少一个或多个控件 | 检查[客户端支持](#before-you-begin)。 对于入口点，确认配置了构件。 这些扩展不适用于Claude或其他主机 |
+| 缺少一个或多个控件 | 检查[客户端支持](#before-you-begin)。 对于入口点，确认配置了构件。 克劳德兼容性仅适用于全局入口点；请连接应用程序并查看工件 |
 | 将报表保存为不兼容的必需输入 | 全局/线程供应没有输入，文件供应`file`和提及供应`query`。 要求维护人员解决不匹配问题；请勿删除操作所需的输入 |
 | 文件设置或查看失败 | 添加支持的扩展，确认对象`file`输入，并使用兼容的桌面客户端。 构件必须实施该文件格式 |
 | 文件保存失败 | 确认编辑支持和写入权限。 协调冲突而不是覆盖较新的内容；减少超大内容 |
@@ -177,7 +195,7 @@ SDK还支持特定于ChatGPT的深层链接、扩展选择上下文、可编辑�
 | 无法加载操作 | 在提供时使用&#x200B;**[!UICONTROL 重试加载应用程序操作]**&#x200B;或&#x200B;**[!UICONTROL 刷新应用程序操作]** |
 | 草稿创建失败 | 检查客户端支持。 不自动发送预期为草稿的消息 |
 | 缺少保存的更改 | 部署到已测试的环境，刷新连接，并确认发布构件更改 |
-| 保存不支持的设置入口点块 | 选中受支持的“全局”、“线程”或“文件”复选框，或保留所有复选框 |
+| 保存不支持的设置入口点块 | Select支持的“全局”、“线程”或“文件”复选框，或保留所有未选中复选框 |
 
 如需支持，请记录应用程序、环境、客户端、失败步骤和可见错误。 不包括令牌、私有URL或敏感数据。
 

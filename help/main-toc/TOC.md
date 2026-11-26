@@ -2,9 +2,9 @@
 user-guide-title: LLM应用程序指南
 breadcrumb-title: LLM 应用程序
 user-guide-description: 在支持的LLM平台（例如使用Adobe LLM应用程序的ChatGPT）中构建、自定义、部署和测试交互式体验。
-source-git-commit: 34bcdff7db515bf74dae8243b084e439ea2f67a5
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '136'
+source-wordcount: '137'
 ht-degree: 5%
 ---
 
@@ -12,7 +12,7 @@ ht-degree: 5%
 
 + [概述](/help/overview/overview.md)
 + 开始使用 {#build-first-app}
-  + [基础架构设置](/help/guides/create-app.md)
+  + [创建您的应用程序](/help/guides/create-app.md)
   + [创建操作](/help/guides/creating-actions.md)
   + [应用程序如何连接在一起](/help/guides/app-architecture.md)
 + 自定义生成的应用程序 {#customize-generated-app}

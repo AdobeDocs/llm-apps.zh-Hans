@@ -1,7 +1,7 @@
 ---
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1180'
+source-wordcount: '1179'
 ht-degree: 0%
 ---
 # 代理驱动的屏幕快照过程
@@ -68,7 +68,7 @@ iframe内的应用程序；请勿采用固定帧索引。
 
 当需要新资源时，请确认目标组织、网站、
 基础架构选项、AEM程序和夹具名称，然后再创建它们。 对象
-LLM应用程序管理基础架构，允许平台创建存储库。 对于
+使用Playground应用程序，让平台创建存储库。 对于
 自有存储库路径，使用两个空存储库并在以下情况下获得批准
 验证会初始化它们。
 
