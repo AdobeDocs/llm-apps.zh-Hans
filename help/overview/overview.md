@@ -1,15 +1,19 @@
 ---
 title: Adobe LLM应用程序概述
 description: 了解什么是Adobe LLM应用程序、其工作方式以及如何开始构建应用程序。
-source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
+source-git-commit: fbc1bfee7703e26ab739e08d214846d562bee95d
 workflow-type: tm+mt
-source-wordcount: '676'
+source-wordcount: '693'
 ht-degree: 1%
 ---
 
 # Adobe LLM应用程序 — 概述 {#adobe-llm-apps-an-overview}
 
 ## 什么是[!DNL Adobe LLM Apps]？
+
+>[!NOTE]
+>
+>Adobe LLM应用程序适用于所有AEM as a Cloud Service和AEM 6.5 AMS客户。
 
 [!DNL Adobe LLM Apps]允许您的品牌在受支持的AI助理（如[!DNL ChatGPT]和[!DNL Claude]）内提供有用的操作，如产品发现、可用性检查或服务预订。
 
