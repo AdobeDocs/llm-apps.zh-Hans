@@ -34,7 +34,7 @@ ht-degree: 2%
 
 上次捕获`playground-app-details.png`： 2026-12-18，Stage Unified中的本地UI（`main`位于9c1ccb1）
 Shell、Frescopa夹具值在未保存的向导中被放弃。 也由
-`/help/guides/permissions.md`. 尚未在生产环境中验证。 **检查网站**控件已删除
+`/help/guides/permissions.md`. 尚未在生产环境中验证。 **检查网站**&#x200B;控件已删除
 从UI (b3c3251)中删除标记，不再对其进行记录。
 
 上次捕获`create-options.png`、`playground-home.png`和
