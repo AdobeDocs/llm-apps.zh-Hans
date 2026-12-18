@@ -1,9 +1,9 @@
 ---
 title: 操作和构件字段
 description: Adobe LLM应用程序中操作元数据、参数、小组件、CSP和权限的字段定义。
-source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1197'
+source-wordcount: '1207'
 ht-degree: 2%
 ---
 
@@ -125,7 +125,7 @@ ht-degree: 2%
 
 ## ChatGPT扩展字段 {#chatgpt-extension-fields}
 
-这些可选设置使用OpenAI扩展元数据。 全局入口点也在[!DNL Claude]中使用`openai/`相同的元数据和配置；此兼容性不会扩展到此部分中的其他设置。 可用性因主机和客户端而异。 有关要求和步骤，请参阅[配置ChatGPT扩展](/help/guides/chatgpt-extensions.md)。
+这些可选设置使用OpenAI扩展元数据。 全局入口点也在[!DNL Claude]中使用相同的`openai/`元数据和配置，并且&#x200B;**初始显示**&#x200B;还设置[!DNL Claude]显示首选项。 此部分中的其他设置仅适用于[!DNL ChatGPT]。 可用性因主机和客户端而异。 有关要求和步骤，请参阅[配置ChatGPT扩展](/help/guides/chatgpt-extensions.md)。
 
 ### 入口点和操作图标
 
@@ -145,9 +145,8 @@ ht-degree: 2%
 
 | 字段 | 选项和默认行为 |
 |---|---|
-| **模型启动时显示** | `inline`、`fullscreen`或&#x200B;**无首选项** |
 | **支持的资源显示模式** | **Inline**、**Fullscreen**&#x200B;或同时使用两者。 未选择任何选项会使主机默认值生效 |
-| **初始资源显示** | **主机默认值**、**内联**&#x200B;或&#x200B;**全屏**。 选择支持的模式时，必须包含初始模式 |
+| **初始显示** | **主机默认值**、**内联**&#x200B;或&#x200B;**全屏**。 适用于[!DNL ChatGPT]，包括模型对应的启动项，并适用于[!DNL Claude]，其中&#x200B;**全屏**&#x200B;请求侧面板。 选择支持的模式时，必须包含初始模式 |
 
 ### 作者提及
 

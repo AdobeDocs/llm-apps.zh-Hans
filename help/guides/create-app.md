@@ -1,10 +1,10 @@
 ---
 title: 创建您的应用程序
 description: 从您的网站在游乐场中创建一个Adobe LLM应用程序，或将您自己的存储库添加到Cloud Manager中。
-source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
+source-git-commit: 62aaf04d1baea91a6df4cf052a05831007a739e0
 workflow-type: tm+mt
-source-wordcount: '2451'
-ht-degree: 0%
+source-wordcount: '2546'
+ht-degree: 1%
 ---
 
 # 创建您的应用程序 {#create-first-app}
@@ -26,27 +26,26 @@ LLM应用程序需要两个存储库（一个用于其操作处理程序，一�
 | | **[!UICONTROL 在游乐场尝试]** | **[!UICONTROL 创建LLM应用程序]** |
 |---|---|---|
 | 使用它可以 | 使用从您的网站构建的可立即测试的应用程序，在几分钟内探索体验。 | 在您拥有的存储库中构建应用程序。 |
-| 您提供 | 应用程序名称、网站URL、AEM程序和数据区域。 | 向[!DNL Cloud Manager]添加了两个存储库：一个应用程序名称和一个数据区域。 |
+| 您提供 | 应用程序名称、您的网站URL、AEM项目和环境以及数据区域。 | 向[!DNL Cloud Manager]添加了两个存储库：应用程序名称、AEM环境和数据区域。 您还需要该环境中的[权限](/help/guides/permissions.md#own-repositories)。 |
 | 存储库 | Adobe在[!DNL GitHub]上创建并托管这些服务器。 您可以邀请协作者加入这些团队。 | 您的存储库，位于[!DNL GitHub]、[!DNL GitHub Enterprise]、[!DNL GitLab]、[!DNL Bitbucket]或[!DNL Azure DevOps]。 |
 | 操作 | Adobe会分析您的网站、生成操作并审查这些操作，然后将应用程序自动部署到暂存环境（通常在30-40分钟内）。 | 您可以从应用程序页面开始生成操作，或自行创建操作，然后查看并部署它们。 |
 
 UI将游乐场描述为沙盒环境：您的生产网站、应用程序和现有配置不会发生更改。 将Playground应用程序移动到您自己的存储库中尚不可用。 请参阅[移至您自己的存储库](#move-to-your-own-repositories)。
 
-## 创建游乐场应用程序 {#playground}
+## 创建工作区应用程序 {#playground}
 
 1. 在欢迎页面上，选择&#x200B;**[!UICONTROL 在游乐场中尝试]**。 您也可以在具有您自己的存储库的应用程序页面上，从&#x200B;**您的应用程序**&#x200B;旁边的菜单中选择&#x200B;**[!UICONTROL 创建游乐场应用程序]**。
 1. 输入&#x200B;**[!UICONTROL LLM应用名称]**。 使用标识品牌或体验的名称，如&#x200B;*Frescopa Coffee*。
 1. 输入代表您品牌的产品、服务或客户任务的公共网站的&#x200B;**[!UICONTROL 网站URL]**，例如`https://frescopa.coffee/`。 平台会分析此网站以生成应用程序的操作。 使用您有权分析的网站。
-1. Select **[!UICONTROL 检查网站]**。 该平台在打开网站时采用与生成期间相同的方式，最多可能需要一分钟。 **[!UICONTROL 我们访问您的网站后继续。]** 显示。 如果检查报告无法访问网站，请更正地址并再次检查。
-1. 在&#x200B;**[!UICONTROL 谁可以管理此应用程序？]**&#x200B;下，选择一个AEM程序。 在该项目中具有AEM开发人员角色的用户可以创建和部署应用程序。 您的AEM项目未发生更改。
+1. 在&#x200B;**[!UICONTROL 谁可以管理此应用程序？]**&#x200B;下，选择应用程序所属的&#x200B;**[!UICONTROL AEM程序]**&#x200B;和&#x200B;**[!UICONTROL AEM环境]**。 您的AEM项目和环境未发生更改。
 1. 在&#x200B;**[!UICONTROL 应用程序分析数据区域]**&#x200B;下，选择&#x200B;**[!UICONTROL 美国(US)]**&#x200B;或&#x200B;**[!UICONTROL 欧洲(EU)]**。
 1. Select **[!UICONTROL 创建应用程序]**。
 
-![创建您的LLM应用程序 — 使用应用程序名称、已检查的网站URL、AEM程序和数据区域创建游乐场应用程序详细信息；红色的大纲标记网站URL并检查网站](/help/assets/guide-infrastructure/playground-app-details.png)
+![创建您的LLM应用程序 — 使用应用程序名称、网站URL、选定的AEM程序和AEM环境（名称被掩盖）以及数据区域的“游乐场”应用程序详细信息；红色的大纲标记谁可以管理此应用程序？](/help/assets/guide-infrastructure/playground-app-details.png)
 
 >[!IMPORTANT]
 >
->创建应用程序后，无法更改AEM程序和应用程序分析数据区域。 区域可确定应用程序Application Insights数据存储的位置。
+>创建应用程序后，无法更改AEM程序、AEM环境和Application Insights数据区域。 区域可确定应用程序Application Insights数据存储的位置。
 
 要离开而不创建应用程序，请选择&#x200B;**[!UICONTROL 取消]**，然后选择&#x200B;**[!UICONTROL 放弃]**。
 
@@ -103,8 +102,8 @@ Adobe在[!DNL GitHub]上托管游乐场应用程序的存储库。 若要使用�
 
 ### 开始之前 {#own-repositories-prerequisites}
 
-- 访问应用程序将所属的[!DNL Cloud Manager]程序。
-- 两个存储库，一个用于操作处理程序，另一个用于小组件。 空存储库没有问题，包括仅包含自述文件的Git主机的存储库。
+- 在AEM环境中管理应用程序将属于该应用程序的权限：访问其[!DNL Cloud Manager]程序、**开发人员**&#x200B;角色、[!DNL App Builder]权利以及环境中的&#x200B;**AEM管理员**&#x200B;成员资格。 查看[创建和管理应用的权限](/help/guides/permissions.md)。
+- 同一[!DNL Cloud Manager]项目中的两个存储库，一个用于操作处理程序，另一个用于小组件。 空存储库没有问题，包括仅包含自述文件的Git主机的存储库。
 - 两个存储库[都作为专用存储库添加到Cloud Manager](https://experienceleague.adobe.com/zh-hans/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)，所有权已验证，状态为&#x200B;**就绪**。 [!DNL Cloud Manager]必须能够向其写入；只读访问令牌不够。
 
 仅列出您自己托管的存储库。 不支持[!DNL Cloud Manager]中由Adobe托管的存储库。
@@ -147,7 +146,7 @@ Adobe在[!DNL GitHub]上托管游乐场应用程序的存储库。 若要使用�
 
    ![构件基础设施设置 — 手动使用Select构件存储库的构件源](/help/assets/guide-infrastructure/widget-source.png)
 
-2. 在&#x200B;**[!UICONTROL Cloud Manager程序]**&#x200B;下，选择包含小组件存储库的程序。 它可能与操作存储库的程序不同。
+2. **[!UICONTROL Cloud Manager项目]**&#x200B;是操作存储库的项目，无法更改。
 3. 在&#x200B;**[!UICONTROL Edge Delivery Services存储库]**&#x200B;下，选择小组件存储库。 请勿选择操作存储库。
 4. Select **[!UICONTROL 验证存储库]**。 验证使用AEM样板初始化空存储库。 现有存储库必须是兼容的EDS项目。
 
@@ -207,15 +206,18 @@ AEM站点角色不授予DA写入权限。 您不需要组织范围的写入权�
 最后一个向导步骤是&#x200B;**[!UICONTROL 应用详细信息]**。
 
 1. 输入&#x200B;**[!UICONTROL LLM应用名称]**。 使用标识品牌或体验的名称，如&#x200B;*Frescopa Coffee*。
-2. 在&#x200B;**[!UICONTROL 谁可以管理此应用程序？]**&#x200B;下，向导将显示操作存储库的程序。 此处不能更改。
-3. 在&#x200B;**[!UICONTROL 应用程序分析数据区域]**&#x200B;下，选择&#x200B;**[!UICONTROL 美国(US)]**&#x200B;或&#x200B;**[!UICONTROL 欧洲(EU)]**。
-4. Select **[!UICONTROL 创建应用程序]**。
+2. 在&#x200B;**[!UICONTROL 谁可以管理此应用程序？]**&#x200B;下，**[!UICONTROL AEM程序]**&#x200B;是操作存储库的程序。 此处不能更改。
+3. 在&#x200B;**[!UICONTROL AEM环境]**&#x200B;下，选择应用程序所属的环境。 该应用程序从该环境继承其权限：如果在此环境的“创作”或“发布”的&#x200B;**AEM管理员**&#x200B;配置文件中，将用户列在&#x200B;**[!UICONTROL 用户]**&#x200B;下，则用户可管理该应用程序，并且还在您的组织中拥有&#x200B;**开发人员**&#x200B;角色和[!DNL App Builder]访问权限。 仅列出您满足这些要求的环境。 查看[创建和管理应用的权限](/help/guides/permissions.md)。
+4. 在&#x200B;**[!UICONTROL 应用程序分析数据区域]**&#x200B;下，选择&#x200B;**[!UICONTROL 美国(US)]**&#x200B;或&#x200B;**[!UICONTROL 欧洲(EU)]**。
+5. Select **[!UICONTROL 创建应用程序]**。
 
 >[!IMPORTANT]
 >
->创建应用程序后，无法更改AEM程序和应用程序分析数据区域。 区域可确定应用程序Application Insights数据存储的位置。
+>创建应用程序后，无法更改AEM程序、AEM环境和Application Insights数据区域。 区域可确定应用程序Application Insights数据存储的位置。
 
-如果没有可用的AEM程序，请咨询您的管理员以获取访问权限。 如果加载程序失败，请选择&#x200B;**[!UICONTROL 重试加载程序]**。
+关联应用程序不会更改AEM项目或环境中的任何内容。
+
+如果没有可用的AEM程序，请咨询您的管理员以获取访问权限。 如果加载程序失败，请选择&#x200B;**[!UICONTROL 重试加载程序]**。 如果没有符合条件的环境，请向您的管理员请求在[创建和管理应用的权限](/help/guides/permissions.md#own-repositories)中所述的缺失访问权限。
 
 向导会在创建后打开应用程序页面。 创建应用程序&#x200B;**不会**&#x200B;生成启动操作；请从应用程序页面启动它。
 

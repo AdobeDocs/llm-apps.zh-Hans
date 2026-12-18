@@ -2,9 +2,9 @@
 title: 自带Edge Delivery Services项目
 description: 将现有Adobe Edge Delivery Services项目连接到Adobe LLM Apps操作。
 hidefromtoc: true
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '901'
+source-wordcount: '926'
 ht-degree: 1%
 ---
 
@@ -28,6 +28,7 @@ ht-degree: 1%
 - 在该存储库中添加依赖项和创建块的权限。
 - 为EDS站点配置响应标头的权限。
 - [!DNL LLM Apps]中带有返回`structuredContent`的处理程序的操作。
+- 对于具有您自己的存储库的应用程序，具有[更改该应用程序的权限](/help/guides/permissions.md#own-repositories)。 如果应用程序显示&#x200B;**[!UICONTROL 只读]**，请参阅[只读应用程序](/help/guides/permissions.md#read-only)。
 
 链接现有存储库时，平台会检查`scripts/aem.js`、`blocks/`、`styles/styles.css`和`head.html`。 嵌入还导入`scripts/scripts.js`并调用其导出的`decorateMain`函数以准备块。 保持EDS块加载合同不变。 仅所需文件无法确认高度自定义的项目是否可以正确呈现。
 
@@ -148,7 +149,7 @@ https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
 
 ## 配置操作
 
-在[!DNL LLM Apps]中，打开操作并选择&#x200B;**[!UICONTROL LLM构件详细信息]**。 在&#x200B;**[!UICONTROL 构件信息]**&#x200B;下，将&#x200B;**[!UICONTROL 构件类型]**&#x200B;设置为&#x200B;**[!UICONTROL EDS]**，然后展开&#x200B;**[!UICONTROL 模板URL]**。
+在[!DNL LLM Apps]中，打开操作并选择&#x200B;**[!UICONTROL LLM构件详细信息]**。 在&#x200B;**[!UICONTROL 构件信息]**&#x200B;下，将&#x200B;**[!UICONTROL 构件类型]**&#x200B;设置为&#x200B;**[!UICONTROL Edge Delivery Services块]**，然后展开&#x200B;**[!UICONTROL 模板URL]**。
 
 输入：
 

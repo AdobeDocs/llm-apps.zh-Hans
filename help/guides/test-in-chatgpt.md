@@ -1,9 +1,9 @@
 ---
 title: 将LLM应用程序作为ChatGPT插件进行测试
 description: 从您的Adobe LLM应用程序MCP服务器URL创建一个ChatGPT插件，并在对话中进行测试。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '641'
+source-wordcount: '642'
 ht-degree: 0%
 ---
 
@@ -36,7 +36,7 @@ ht-degree: 0%
 ## 创建插件
 
 1. 打开[chatgpt.com/plugins](https://chatgpt.com/plugins)。
-2. 选择&#x200B;**+**，然后选择&#x200B;**[!UICONTROL 添加自定义MCP服务器]**。
+2. Select **[!UICONTROL 添加]**，然后&#x200B;**[!UICONTROL 添加自定义MCP服务器]**。
 3. 配置连接：
    - **[!UICONTROL 名称]** — 插件名称。
    - **[!UICONTROL 描述]** — 可选。
@@ -47,8 +47,8 @@ ht-degree: 0%
    >
    >如果已启用最终用户身份验证，请在每个操作均设置为&#x200B;**[!UICONTROL 必需]**&#x200B;时，选择&#x200B;**[!UICONTROL OAuth]**，或为公共操作和受保护操作的组合选择&#x200B;**[!UICONTROL 混合]**，其中提供了这些选项。 查看[使用您自己的身份提供程序对最终用户进行身份验证](/help/guides/authentication.md)。
 
-4. 选择&#x200B;**[!UICONTROL 我理解并希望继续]**。
-5. 选择&#x200B;**[!UICONTROL 创建作为插件]**。
+4. Select **[!UICONTROL 我了解并希望继续]**。
+5. Select **[!UICONTROL 创建为插件]**。
 6. 查看发现的工具和元数据，然后安装或连接生成的插件。 如果您的应用程序需要完成登录。
 
 OpenAI拥有设置UI，其布局可能因帐户而异。 如果显示的标签不同，请按照当前[连接说明](https://developers.openai.com/plugins/deploy/connect-chatgpt)操作。

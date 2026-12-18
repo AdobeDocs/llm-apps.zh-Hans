@@ -1,9 +1,9 @@
 ---
 title: 升级现有应用程序
 description: 在启用Adobe或Customer Journey Analytics之前，更新旧版Adobe Analytics LLM应用程序的运行时和EDS SDK 。
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '806'
+source-wordcount: '831'
 ht-degree: 0%
 ---
 
@@ -20,6 +20,8 @@ ht-degree: 0%
 ## 开始之前 {#before-you-begin}
 
 您需要访问处理程序存储库，对于具有EDS小组件的应用程序，您需要访问链接到您的应用程序的EDS存储库。 对于Playground应用，[在进行更新之前邀请您自己作为协作者](/help/guides/create-app.md#playground-repository-access)。 查看[在游乐场存储库中工作](/help/guides/create-app.md#playground-repository-access)。
+
+若要重新部署具有您自己的存储库的应用程序，您需要[权限才能更改应用程序](/help/guides/permissions.md#own-repositories)。 如果应用程序显示&#x200B;**[!UICONTROL 只读]**，请参阅[只读应用程序](/help/guides/permissions.md#read-only)。
 
 无需创建其他应用程序。 仅更新受支持版本以下的组件。 您可以重复使用符合[Analytics设置要求](/help/guides/analytics-setup.md#setup-checklist)的现有Adobe配置。
 

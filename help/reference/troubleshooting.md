@@ -1,9 +1,9 @@
 ---
 title: Adobe LLM应用程序疑难解答
 description: 解决常见的基础架构、操作生成、处理程序、小组件、部署、身份验证和LLM平台连接问题。
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1674'
+source-wordcount: '1847'
 ht-degree: 0%
 ---
 
@@ -20,10 +20,14 @@ ht-degree: 0%
 | 症状 | 尝试什么 |
 |---------|-------------|
 | 游乐场应用程序设置失败 | 读取&#x200B;**[!UICONTROL 安装程序未完成]**&#x200B;下的错误，然后选择&#x200B;**[!UICONTROL 重试]**。 如果页面无法检查进度，请选择&#x200B;**[!UICONTROL 再次检查]**；后台将继续安装。 如果显示&#x200B;**[!UICONTROL 您的应用程序未部署到暂存]**，请查看操作并自行部署应用程序。 查看[创建游乐场应用](/help/guides/create-app.md#playground-setup) |
-| **[!UICONTROL 检查网站]**&#x200B;无法访问该网站 | 确认该地址是不登录即加载的公共HTTPS网站，然后再次检查。 勾选框会像生成操作一样打开站点。 查看[创建游乐场应用](/help/guides/create-app.md#playground) |
 | 没有可用的AEM程序 | 请求管理员获取项目访问权限。 如果加载失败，请选择&#x200B;**重试加载程序** |
+| 没有符合条件的AEM环境，或者您无法在所选环境中创建 | 您需要AEM管理员配置文件中的&#x200B;**用户**&#x200B;下的开发人员角色、活动App Builder访问权限和成员资格，才能在该环境中进行创作或发布。 查看[创建和管理应用的权限](/help/guides/permissions.md#own-repositories) |
+| 应用程序显示&#x200B;**[!UICONTROL 只读]**，或其按钮不可用 | Select **[!UICONTROL 只读]**&#x200B;以查看缺少的访问权限，然后咨询您的管理员。 如果&#x200B;**[!UICONTROL 我们无法检查您的访问权限。]** 此时将改为刷新页面。 查看[只读应用](/help/guides/permissions.md#read-only) |
+| 更改或部署因权限错误而失败 | 对具有您自己的存储库的应用程序所做的每项更改都需要相同的访问权限。 重新加载页面。 如果该应用显示&#x200B;**[!UICONTROL 只读]**，请选择它以查看缺少的访问权限，然后向您的管理员请求访问权限。 查看[创建和管理应用的权限](/help/guides/permissions.md#own-repositories) |
+| **[!UICONTROL 将此应用链接到AEM环境]**&#x200B;出现 | 该应用程序是在应用程序链接到环境之前创建的，因此没有人可以对其进行编辑。 Select其环境和程序（如果该应用程序没有该应用程序），然后选择&#x200B;**[!UICONTROL 链接应用程序]**。 查看[链接现有应用](/help/guides/permissions.md#link-existing-app) |
+| 存储库验证需要开发人员角色或AEM管理员访问权限 | 向管理员请求列出的访问权限，然后再次选择&#x200B;**验证存储库**。 查看[创建和管理应用的权限](/help/guides/permissions.md#own-repositories) |
 | 新存储库不显示 | 将该存储库作为专用存储库添加到Cloud Manager程序，并等待其状态为&#x200B;**就绪**，然后重新打开该存储库列表。 不支持在Cloud Manager中由Adobe托管的存储库 |
-| 未链接Edge Delivery Services网站 | GitHub上未提供的Widget存储库必须通过Bring Your Own Git链接到Cloud Manager中的EDS站点。 链接它，然后再次选择&#x200B;**验证存储库**。 查看[自带Git](https://www.aem.live/developer/byo-git) |
+| 未链接 Edge Delivery Services 网站 | GitHub上未提供的Widget存储库必须通过Bring Your Own Git链接到Cloud Manager中的EDS站点。 链接它，然后再次选择&#x200B;**验证存储库**。 查看[自带Git](https://www.aem.live/developer/byo-git) |
 | 操作或构件存储库验证失败 | 使用兼容的现有项目或空存储库。 为操作和小组件使用单独的存储库，然后再次选择&#x200B;**验证存储库** |
 | AEM站点设置或访问验证失败（GitHub构件存储库） | 遵循[设置AEM站点访问](/help/guides/create-app.md#aem-site-access)。 对于新的代码同步安装，请完成其确认页向导。 对于现有站点，请保留安装，并请求站点管理员通过Adobe用户管理员授予您的AEM帐户`admin`访问权限。 确认代码同步涵盖构件存储库，然后选择&#x200B;**验证AEM设置** |
 | 需要DA写入权限 | 请求DA组织管理员授予LLM应用程序中使用的Adobe帐户对站点中所有内容的写入权限。 遵循[授予DA写入权限](/help/guides/create-app.md#da-write-access)，使用该帐户登录，然后选择&#x200B;**验证AEM设置**。 AEM站点角色不授予DA权限 |
@@ -47,7 +51,7 @@ ht-degree: 0%
 |---------|-------------|
 | 构件未呈现 | 验证脚本URL、构件URL、HTTPS、EDS发布、CSP域和CORS标头 |
 | 构件将呈现，但不显示数据 | 使用MCP检查器调用处理程序，并将其`structuredContent`形状与从`bridge.toolResult`读取的字段进行比较 |
-| 构件在直接预览中起作用，但在ChatGPT中不起作用 | 直接预览可能使用示例数据。 测试已部署的处理程序结果并验证CORS和CSP是否允许EDS源 |
+| 构件在直接预览中工作，但在LLM平台中无法工作 | 直接预览可能使用示例数据。 测试已部署的处理程序结果并验证CORS和CSP是否允许EDS源 |
 | 浏览器请求被阻止 | 仅将所需源添加到正确的CSP字段并重新部署 |
 | HTTP标头编辑器无法保存配置 | 使用[AEM配置服务](https://aem.live/docs/config-service-setup)或要求EDS管理员初始化站点标头配置 |
 

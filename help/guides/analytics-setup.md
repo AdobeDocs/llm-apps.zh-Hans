@@ -1,10 +1,10 @@
 ---
 title: 设置Adobe Analytics和Customer Journey Analytics
 description: 通过Adobe数据流将Adobe Experience Platform LLM应用程序事件转发到您自己的Adobe Analytics报表包和Customer Journey Analytics数据视图。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2976'
-ht-degree: 2%
+source-wordcount: '3006'
+ht-degree: 3%
 ---
 
 # 设置Adobe Analytics和Customer Journey Analytics {#analytics-setup}
@@ -45,6 +45,7 @@ ht-degree: 2%
 
 - **支持的运行时和SDK。** 您的处理程序存储库必须使用`@adobe/llm-apps-runtime` 1.2.0或更高版本。 对于EDS小组件，请使用LLM应用程序SDK 0.1.13或更高版本。 若要在启用Analytics之前将旧版应用程序更新为最新的运行时和SDK，请按照[升级现有应用程序](/help/guides/upgrade-existing-app.md)中的说明进行操作。 满足这些要求的应用程序不需要升级。
 - **代理字段组。** 必须为代理信息和对话事件字段组启用您的组织。 如果向架构添加字段组时未显示这些字段组，请联系您的Adobe客户团队。 请参阅[实施对话分析](https://experienceleague.adobe.com/zh-hans/docs/analytics-platform/using/conversation-insights/implement#schema-and-datasets)。 操作调用记录在代理信息的`agenticExperience.tools`字段中，该字段位于[!DNL Experience Platform]的Beta中。
+- **更改应用程序的权限。** 对于具有您自己的存储库的应用程序，保存Analytics设置并进行部署可更改应用程序。 查看[创建和管理应用的权限](/help/guides/permissions.md#own-repositories)。
 - **[!DNL Experience Platform]权限**，用于在沙盒中创建身份命名空间、架构、数据集和数据流。
 - **用于[!DNL Adobe Analytics]：**&#x200B;管理报表包和处理规则的权限。 默认情况下，产品管理员具有这两个角色。
 - **对于[!DNL Customer Journey Analytics]：**&#x200B;产品管理员创建连接和数据视图的访问权限。
@@ -227,17 +228,17 @@ ht-degree: 2%
 
 >[!IMPORTANT]
 >
->保存后，数据流在“应用程序设置”中为只读。 联系LLM应用程序团队以更改它或关闭Analytics。 在保存之前检查数据流ID。 您仍然可以在数据流本身中更改报表包和数据集。
+>保存后，数据流在应用程序设置中为只读。 联系LLM应用程序团队以更改它或关闭Analytics。 在保存之前检查数据流ID。 您仍然可以在数据流本身中更改报表包和数据集。
 
 1. 打开您的应用，然后在左侧导航中选择&#x200B;**[!UICONTROL 设置]**。
-2. 选择&#x200B;**[!UICONTROL Analytics]**&#x200B;选项卡。
+2. Select **[!UICONTROL Analytics]**&#x200B;选项卡。
 3. 打开&#x200B;**[!UICONTROL 启用Analytics]**。
 4. 在&#x200B;**[!UICONTROL 数据流ID]**&#x200B;中，粘贴[步骤5](#datastream)中的ID。
 5. 在&#x200B;**[!UICONTROL 要求]**&#x200B;下，选择&#x200B;**[!UICONTROL 查看详细信息]**，并确认您的应用程序满足每个要求。
 
    ![应用程序设置，Analytics选项卡 — 启用Analytics已启用，空的数据流ID字段和扩展的要求列表](/help/assets/guide-analytics/analytics-settings.png)
 
-6. 选择&#x200B;**[!UICONTROL 保存更改]**。
+6. Select **[!UICONTROL 保存更改]**。
 7. [将您的应用程序](/help/guides/deploy-your-app.md)部署到暂存环境。 此设置将在下次部署到每个环境时生效。
 
 >[!NOTE]
@@ -335,7 +336,7 @@ ht-degree: 2%
 | **页面**&#x200B;显示`mcp:<code identifier>`，但&#x200B;**用户意图**，并且操作字段为空 | 您的处理程序存储库使用`@adobe/llm-apps-runtime` 1.2.0或更高版本，并且您在升级后进行了部署。 在开始之前[&#128279;](#before-you-begin)，请参阅。 |
 | **用户意图**&#x200B;对于某些操作为空 | [步骤4](#processing-rule)中的处理规则完全按照所示使用上下文数据变量（小写形式）和正确的eVar。 该操作已打开&#x200B;**[!UICONTROL 收集用户意图]**。 该规则仅适用于保存后收集的数据。 |
 | [!DNL Customer Journey Analytics]显示的事件比数据集少 | **[!UICONTROL 导入所有新数据]**&#x200B;已打开。 跳过了没有主标识的事件，例如来自不提供用户ID的平台的操作调用。 |
-| 您无法更改数据流ID或关闭Analytics | 激活后，这些设置在“应用程序设置”中处于只读状态。 请与LLM应用程序团队联系以获取帮助。 要将数据路由到其他位置，请更改数据流本身的报表包或数据集。 |
+| 您无法更改数据流ID或关闭Analytics | 激活后，这些设置在应用程序设置中为只读。 请与LLM应用程序团队联系以获取帮助。 要将数据路由到其他位置，请更改数据流本身的报表包或数据集。 |
 
 ## 后续内容 {#whats-next}
 

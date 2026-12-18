@@ -1,9 +1,9 @@
 ---
 title: 创建操作
 description: 从公共网站生成Adobe LLM应用程序操作，关注生成进度，查看生成的工作，或选择手动操作创建。
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1074'
+source-wordcount: '1104'
 ht-degree: 0%
 ---
 
@@ -25,6 +25,8 @@ ht-degree: 0%
 ## 选择如何构建操作
 
 此选项适用于具有您自己的存储库的应用程序。 打开应用程序页面。
+
+要构建或查看操作，您需要具有更改应用程序的权限。 如果应用程序页面显示&#x200B;**[!UICONTROL 只读]**，则这些控件不可用；请参阅[创建和管理应用程序的权限](/help/guides/permissions.md#own-repositories)。
 
 在&#x200B;**[!UICONTROL 操作]**&#x200B;部分中，**[!UICONTROL 您希望如何生成操作？]** 提供了两个选项：
 

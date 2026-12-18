@@ -1,9 +1,9 @@
 ---
 title: 从头开始创建操作
 description: 在Adobe LLM应用程序中定义操作，然后使用AI编码助手或手动构建其处理程序和EDS小组件，对其进行测试和部署。
-source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2431'
+source-wordcount: '2453'
 ht-degree: 0%
 ---
 
@@ -29,6 +29,7 @@ ht-degree: 0%
 
 - LLM应用程序。
 - 访问应用程序的处理程序和EDS存储库。 对于游乐场应用，[邀请您自己作为协作者](/help/guides/create-app.md#playground-repository-access)。
+- 对于具有您自己的存储库的应用程序，具有[更改该应用程序的权限](/help/guides/permissions.md#own-repositories)。 如果应用程序显示&#x200B;**[!UICONTROL 只读]**，请参阅[只读应用程序](/help/guides/permissions.md#read-only)。
 
 ## 操作如何组合
 
