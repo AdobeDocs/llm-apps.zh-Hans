@@ -15,7 +15,7 @@ ht-degree: 1%
 
 **在本指南中：**&#x200B;了解[!DNL LLM Apps]的功能、应用程序背后的关键概念以及如何开始构建您的第一个应用程序。
 
->[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504883/?captions=chi_hans&learn=on&enablevpops)
 
 您可以从[[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/)中打开[!DNL LLM Apps]或直接转到[experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps)。
 
