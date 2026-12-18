@@ -1,8 +1,8 @@
 ---
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2435'
-ht-degree: 1%
+source-wordcount: '2517'
+ht-degree: 2%
 ---
 # 屏幕快照清单
 
@@ -21,10 +21,10 @@ ht-degree: 1%
 
 输出目录： `help/assets/guide-infrastructure/`
 
-| 文件名 | 状态和有用上下文 | 建议的替换文本 |
+| 文件名 | 状态和有用上下文 | 建议的替代文本 |
 |---|---|---|
 | `create-options.png` | 欢迎页面标头，带有&#x200B;**创建LLM应用程序**&#x200B;和&#x200B;**在游乐场尝试**&#x200B;及其说明；蒙版问候语；两个按钮上的标注 | 欢迎页面 — 创建LLM应用程序并在游乐场中尝试 |
-| `playground-app-details.png` | 游乐场&#x200B;**应用程序详细信息**&#x200B;对话框：夹具名称，公共网站，**我们到达您的网站。**，未选择程序；在网站URL上标注，并检查网站。 以后放弃 | 使用选中的网站URL创建您的LLM应用程序 — 游乐场应用程序详细信息 |
+| `playground-app-details.png` | 游乐场&#x200B;**应用程序详细信息**&#x200B;对话框：夹具名称、公共网站、选定的AEM程序和AEM环境（值被掩盖）以及经理注释；标注&#x200B;**谁可以管理此应用程序？**。 以后放弃 | 使用AEM程序和环境创建您的LLM应用程序 — 游乐场应用程序详细信息 |
 | `playground-home.png` | 设置后的游乐场应用程序页面：您的启动路径、测试环境、生成的操作信息卡、部署。 测试环境URL已屏蔽；在复制URL上标注、管理操作、部署 | 游乐场应用程序页面 — 测试链接、生成的操作和部署 |
 | `playground-repository-access.png` | 设置>常规：存储库（名称被掩盖）和存储库访问权限，并列出邀请行；未发送邀请 | 应用程序设置 — 存储库访问权限 |
 | `action-repository.png` | 已选择Cloud Manager项目和存储库，**已验证存储库** （已裁剪向导标头） | 操作基础设施设置 — 已选择Cloud Manager项目和存储库 |
@@ -32,7 +32,12 @@ ht-degree: 1%
 | `widget-repository.png` | 非GitHub构件存储库已验证，**Edge Delivery Services站点**&#x200B;注释 | 构件基础设施设置 — 已验证构件存储库及其链接的EDS站点 |
 | `settings-repositories.png` | 设置>包含Cloud Manager存储库信息卡和链接站点的存储库 | 应用程序设置 — “存储库”部分 |
 
-上次捕获`create-options.png`、`playground-app-details.png`、`playground-home.png`和
+上次捕获`playground-app-details.png`： 2026-12-18，Stage Unified中的本地UI（`main`位于9c1ccb1）
+Shell、Frescopa夹具值在未保存的向导中被放弃。 也由
+`/help/guides/permissions.md`. 尚未在生产环境中验证。 **检查网站**控件已删除
+从UI (b3c3251)中删除标记，不再对其进行记录。
+
+上次捕获`create-options.png`、`playground-home.png`和
 `playground-repository-access.png`： 2026-11-26，Stage Unified中的本地UI （`main`位于cd2e7ba）
 Shell (`experience-stage.adobe.com`)，Frescopa游乐场设备应用程序。 尚未在生产环境中验证。
 未捕获： Playground设置进度页面（需要创建应用程序）和自己的存储库
@@ -57,7 +62,7 @@ Shell (`experience-stage.adobe.com`)，Frescopa游乐场设备应用程序。 �
 
 输出目录： `help/assets/guide-creating-actions/`
 
-| 文件名 | 状态和有用上下文 | 建议的替换文本 |
+| 文件名 | 状态和有用上下文 | 建议的替代文本 |
 |---|---|---|
 | `build-choice.png` | 自动选择生成操作，输入公共网站，并稳定启动控制（如果包含） | 操作 — 选择自动生成并输入公共网站 |
 | `generating.png` | 正在运行生成、时间估计和转至操作 | 操作 — 生成正在运行 |
@@ -78,7 +83,7 @@ Shell (`experience-stage.adobe.com`)，Frescopa游乐场设备应用程序。 �
 
 输出目录： `help/assets/guide-create-action/`
 
-| 文件名 | 状态和有用上下文 | 建议的替换文本 |
+| 文件名 | 状态和有用上下文 | 建议的替代文本 |
 |---|---|---|
 | `action-basic-info.png` | 操作详细信息：搜索产品、其代码标识符、描述以及`category`和`query`参数 | 创建新操作 — 包含操作信息和输入参数的操作详细信息 |
 | `action-llm-settings.png` | 扩展的LLM设置：只读、幂等、开放世界注释、状态文本、可见性 | 创建新操作 — LLM设置 |
@@ -97,7 +102,7 @@ Shell (`experience-stage.adobe.com`)，Frescopa游乐场设备应用程序。 �
 
 输出目录： `help/assets/guide-authentication/`
 
-| 文件名 | 状态和有用上下文 | 建议的替换文本 |
+| 文件名 | 状态和有用上下文 | 建议的替代文本 |
 |---|---|---|
 | `auth-core-settings.png` | 暂存、启用身份验证、`https://auth.example.com`、`catalog:read`、`profile:read`和高级设置 | 身份验证 — 启用身份验证并完成核心设置 |
 | `auth-per-action.png` | 显示“无”、“必需”、“可选”和指定范围的夹具操作 | 身份验证 — 为每个操作选择身份验证模式和范围 |
@@ -119,7 +124,7 @@ Shell (`experience-stage.adobe.com`)，Frescopa游乐场设备应用程序。 �
 使用`GREETING_PREFIX`和`Good day`作为示例值，`Howdy`作为
 替换值。 从不捕获实际配置值。
 
-| 文件名 | 状态和有用上下文 | 建议的替换文本 |
+| 文件名 | 状态和有用上下文 | 建议的替代文本 |
 |---|---|---|
 | `variables-empty.png` | 清空暂存工作区、Workspace选取器和添加 | 变量和密钥 — 空的阶段工作区 |
 | `add-variable-dialog.png` | 未保存的GREETING_PREFIX变量和当前支持密码的通知 | 添加变量或密码 — 输入GREETING_PREFIX和“Good day” |
@@ -143,7 +148,7 @@ Shell (`experience-stage.adobe.com`)，Frescopa游乐场设备应用程序。 �
 添加文章图像链接，直到对真正的捕获进行清理并以可视方式查看为止
 已审核。
 
-| 文件名 | 状态和有用上下文 | 建议的替换文本 |
+| 文件名 | 状态和有用上下文 | 建议的替代文本 |
 |---|---|---|
 | `extensions-tab.png` | 已保存的、由小组件支持的操作（已选择ChatGPT扩展） | ChatGPT扩展 — 入口点、显示模式和作者提及 |
 | `global-thread-entrypoints.png` | 为“主页”小组件一起选择“全局”和“线程”，并取消选中“文件” | ChatGPT扩展 — 为Home操作选择的全局和线程 |
@@ -153,7 +158,7 @@ Shell (`experience-stage.adobe.com`)，Frescopa游乐场设备应用程序。 �
 | `thread-entrypoint-open.png` | 对话旁边的主仪表板 | 在ChatGPT对话旁边打开主页仪表板 |
 | `file-entrypoint.png` | 使用.csv的未保存文件入口点 | 文件入口点 — 为CSV文件提供自定义查看器 |
 | `entrypoint-icon.png` | 未保存的可选图标由操作的选定入口点共享的URL | 入口点图标 — 设置可选共享操作图标 |
-| `display-settings.png` | Model-launch首选项、支持的资源模式以及在主机默认值处初始显示 | 显示模式 — 默认显示资源和模型启动首选项 |
+| `display-settings.png` | 支持的资源显示模式（内联、全屏）和&#x200B;**在主机默认显示处初始显示**；对这两种显示模式都进行了标注。 从未保存的&#x200B;**新建操作**&#x200B;对话框（位于9c1ccb1的本地UI `main`，Stage Unified Shell）中上次捕获的2026-12-18，随后已取消 | 显示模式 — 支持的模式和默认显示初始模式 |
 | `composer-mentions.png` | 打开提及切换的搜索提及纯文本操作 | 搜索提及次数 — 启用作者提及次数 |
 | `composer-mentions-query.png` | 带有可选字符串查询输入的搜索提及操作详细信息 | 搜索提及次数 — 可选字符串输入命名查询 |
 | `composer-mentions-conflict.png` | 禁用提及切换和警告命名现有提供程序 | 编辑器提及不可用，因为搜索提及次数已是提供程序 |
@@ -217,7 +222,7 @@ SDK 0.2.1。 这些是记录的基线版本，而不是声明每隔
 
 输出目录： `help/assets/guide-analytics/`
 
-| 文件名 | 状态和有用上下文 | 建议的替换文本 |
+| 文件名 | 状态和有用上下文 | 建议的替代文本 |
 |---|---|---|
 | `analytics-settings.png` | 应用程序设置， Analytics选项卡，启用分析，空数据流ID，扩展要求，禁用保存更改 | 应用程序设置，Analytics选项卡 — 启用Analytics已打开，一个空的数据流ID字段和展开的要求列表 |
 | `datastream-analytics-service.png` | 使用虚拟报表包ID启用Data Collection、Add Service、Adobe Analytics | 添加服务 — 使用示例报表包ID启用Adobe Analytics |
@@ -239,7 +244,7 @@ LLM应用程序；链接到适用于其他所有内容的Experience League。 �
 
 输出目录： `help/assets/guide-submission/`
 
-| 文件名 | 状态和有用上下文 | 建议的替换文本 |
+| 文件名 | 状态和有用上下文 | 建议的替代文本 |
 |---|---|---|
 | `submission-card.png` | 生产部署后的应用程序页面，通过设置准备提交信息卡 | 准备提交 — 生产准备状态和设置 |
 | `submission-setup.png` | 准备提交对话框、设置和准备、示例发布者详细信息以及两个图标均已保存 | 设置和准备 — 发布者和法律详细信息、批准的图标以及保存更改 |

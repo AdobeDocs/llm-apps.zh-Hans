@@ -1,10 +1,10 @@
 ---
 title: Adobe LLM应用程序概述
 description: 了解什么是Adobe LLM应用程序、其工作方式以及如何开始构建应用程序。
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '631'
-ht-degree: 0%
+source-wordcount: '676'
+ht-degree: 1%
 ---
 
 # Adobe LLM应用程序 — 概述 {#adobe-llm-apps-an-overview}
@@ -13,7 +13,9 @@ ht-degree: 0%
 
 [!DNL Adobe LLM Apps]允许您的品牌在受支持的AI助理（如[!DNL ChatGPT]和[!DNL Claude]）内提供有用的操作，如产品发现、可用性检查或服务预订。
 
->[!VIDEO](https://video.tv.adobe.com/v/3504883/?captions=chi_hans&learn=on&enablevpops)
+**在本指南中：**&#x200B;了解[!DNL LLM Apps]的功能、应用程序背后的关键概念以及如何开始构建您的第一个应用程序。
+
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 您可以从[[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/)中打开[!DNL LLM Apps]或直接转到[experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps)。
 
@@ -76,6 +78,8 @@ LLM平台调用操作时运行的服务器端函数。 使用处理程序验证�
 1. [创建您的应用程序](/help/guides/create-app.md)。 Select **[!UICONTROL 尝试在Playground]**&#x200B;中获取从您的网站构建的现成测试应用，或&#x200B;**[!UICONTROL 创建LLM应用]**&#x200B;以使用添加到[!DNL Cloud Manager]中的您自己的存储库。
 2. [创建您的操作](/help/guides/creating-actions.md)。 游乐场应用程序会自动生成、审核其操作并将其部署到Stage。 对于您自己的存储库，让平台分析您的网站并生成操作，或自己创建操作。
 3. [部署和测试应用程序](/help/guides/deploy-your-app.md)。 审阅生成的工作，部署到暂存环境，并在支持的LLM平台中进行测试。
+
+若要创建或更改具有您自己的存储库的应用程序，您需要具有特定[!DNL Cloud Manager]、Admin Console和AEM权限；请参阅[创建和管理应用程序的权限](/help/guides/permissions.md)。
 
 自动生成为您提供了示例行为的起点。 在将应用提供给客户之前，请[将处理程序连接到系统](/help/guides/customize-handler.md)和[自定义小组件](/help/guides/widgets.md)。
 

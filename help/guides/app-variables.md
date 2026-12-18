@@ -1,9 +1,9 @@
 ---
 title: 配置应用程序变量和密钥
 description: 将特定于环境的变量添加到Adobe LLM应用程序应用程序中，在操作处理程序中读取这些变量，进行部署并解决常见问题。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1184'
+source-wordcount: '1216'
 ht-degree: 1%
 ---
 
@@ -27,6 +27,7 @@ ht-degree: 1%
 
 您需要：
 
+- **更改应用程序的权限。** 对于具有您自己的存储库的应用程序，如果该应用程序显示&#x200B;**[!UICONTROL 只读]**，则您无法添加、更新或删除变量。 查看[创建和管理应用的权限](/help/guides/permissions.md#read-only)。
 - **访问您应用程序的处理程序存储库**&#x200B;以更新需要读取变量的处理程序。
 - **`@adobe/llm-apps-runtime`1.1.0或更高版本**。 在使用下面的帮助程序之前检查版本。
 
@@ -122,7 +123,7 @@ module.exports = async ({ name = 'there' } = {}, extra) => {
 
 ### 更新变量 {#update-or-delete}
 
-1. 在变量行中选择编辑控件。
+1. Select变量行上的编辑控件。
 2. 查看变量的&#x200B;**[!UICONTROL 当前值]**&#x200B;并输入&#x200B;**[!UICONTROL 新值]**。
 
    ![更新GREETING_PREFIX — 将值从“Good day”更改为“Howdy”](/help/assets/guide-app-variables/update-variable-dialog.png)
@@ -135,7 +136,7 @@ module.exports = async ({ name = 'there' } = {}, extra) => {
 ### 删除变量 {#delete-a-variable}
 
 1. 检查是否有任何操作仍需要变量。 如有必要，请先更新并推送处理程序&#x200B;**1**。
-2. 选择变量行上的删除控件。 要删除多个条目，请选中它们的复选框，然后选择&#x200B;**[!UICONTROL 删除]**。
+2. Select变量行上的删除控件。 要删除多个条目，请选中它们的复选框，然后选择&#x200B;**[!UICONTROL 删除]**。
 3. 在确认对话框中查看名称，然后选择&#x200B;**[!UICONTROL 删除]**。
 
    ![删除GREETING_PREFIX — 确认永久删除](/help/assets/guide-app-variables/delete-variable-dialog.png)

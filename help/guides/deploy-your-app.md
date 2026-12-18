@@ -1,9 +1,9 @@
 ---
 title: 部署您的应用程序
 description: 了解如何使用LLM应用程序UI将Adobe LLM应用程序部署到暂存和生产环境。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '458'
+source-wordcount: '486'
 ht-degree: 0%
 ---
 
@@ -17,11 +17,13 @@ ht-degree: 0%
 
 **在本指南中：**&#x200B;了解如何将应用程序部署到暂存环境，检查部署结果，并复制其MCP服务器URL以进行测试。 测试成功后部署到生产环境。
 
+若要部署具有您自己的存储库的应用程序，您需要[权限才能更改应用程序](/help/guides/permissions.md#own-repositories)。 如果应用程序显示&#x200B;**[!UICONTROL 只读]**，则&#x200B;**[!UICONTROL 部署]**&#x200B;不可用；请参阅[只读应用程序](/help/guides/permissions.md#read-only)。
+
 ## 开始部署
 
 打开“应用程序详细信息”页面，然后选择&#x200B;**[!UICONTROL 部署]**。
 
-选择目标环境，然后选择&#x200B;**[!UICONTROL 部署]**。
+Select目标环境，然后选择&#x200B;**[!UICONTROL 部署]**。
 
 如果您的处理程序使用[应用程序变量](/help/guides/app-variables.md)，请在部署之前为目标环境配置它们。 添加、更新或删除的变量会在此部署中生效；暂存和生产具有独立的值。
 
@@ -40,13 +42,13 @@ ht-degree: 0%
 
 ## 成功部署后
 
-完成所有步骤后，对话框显示&#x200B;**部署成功**。
+完成所有步骤后，对话框显示&#x200B;**[!UICONTROL 部署成功]**。
 
-要关闭对话框，请选择&#x200B;**关闭**。 在“应用程序详细信息”页面上，滚动到&#x200B;**[!UICONTROL 测试应用程序]**：
+要关闭对话框，请选择&#x200B;**[!UICONTROL 关闭]**。 在“应用程序详细信息”页面上，滚动到&#x200B;**[!UICONTROL 测试应用程序]**：
 
 ![应用程序详细信息 — 复制MCP服务器URL](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 
-每个已部署环境都显示一个MCP服务器URL。 选择&#x200B;**[!UICONTROL 复制URL]**，然后使用它在目标LLM平台中创建插件或连接器。
+每个已部署环境都显示一个MCP服务器URL。 Select **[!UICONTROL 复制URL]**&#x200B;并用于在目标LLM平台中创建插件或连接器。
 
 **部署历史记录**&#x200B;部分显示最近10个部署：
 

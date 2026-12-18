@@ -1,9 +1,9 @@
 ---
 title: 准备应用程序以提交ChatGPT
 description: 使用Adobe LLM应用程序为您的应用程序准备提交包、准备报表和测试录制，然后在OpenAI门户中提交应用程序。
-source-git-commit: faa25ef012ea10a592fcc79460aa5ca7ad537cf8
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1453'
+source-wordcount: '1488'
 ht-degree: 0%
 ---
 
@@ -23,6 +23,7 @@ ht-degree: 0%
 
 ## 开始之前
 
+- 确保您可以对应用程序进行更改。 保存提交详细信息和准备包会更改应用程序，因此无法准备只读应用程序。 查看[创建和管理应用的权限](/help/guides/permissions.md#own-repositories)。
 - [将您的应用程序](/help/guides/deploy-your-app.md)部署到&#x200B;**生产**。 [!DNL LLM Apps]将其测试请求发送到应用程序的生产版本。
 - 确保审核并启用您要发布的操作。
 - 准备好您的出版商名称、支持页面的URL、隐私策略和服务条款。
@@ -35,7 +36,7 @@ ht-degree: 0%
 
 ![准备提交 — 生产准备状态和设置](/help/assets/guide-submission/submission-card.png)
 
-选择&#x200B;**[!UICONTROL 设置]**。 稍后，信息卡上的按钮将更改为显示下一步，如&#x200B;**[!UICONTROL 查看进度]**&#x200B;或&#x200B;**[!UICONTROL 查看结果]**。
+Select **[!UICONTROL 设置]**。 稍后，信息卡上的按钮将更改为显示下一步，如&#x200B;**[!UICONTROL 查看进度]**&#x200B;或&#x200B;**[!UICONTROL 查看结果]**。
 
 将打开&#x200B;**[!UICONTROL 准备提交]**&#x200B;对话框。 它包含三个部分：**[!UICONTROL 设置和准备]**、**[!UICONTROL 结果]**&#x200B;和&#x200B;**[!UICONTROL 运行历史记录]**。
 
@@ -55,7 +56,7 @@ ht-degree: 0%
 
    [!DNL LLM Apps]从不要求客户端密钥。
 4. 或者，打开&#x200B;**[!UICONTROL 其他提交详细信息]**，然后输入列表文本、包名称和版本、购买详细信息、托管的演示URL、受支持的国家/地区和发行说明。 如果将某个字段留空，[!DNL LLM Apps]将起草文本。 无法草稿的任何内容稍后出现在&#x200B;**[!UICONTROL 下提交]**&#x200B;之前。
-5. 选择&#x200B;**[!UICONTROL 保存更改]**。
+5. Select **[!UICONTROL 保存更改]**。
 
 ![设置和准备 — 发布者和法律详细信息、批准的图标以及保存更改](/help/assets/guide-submission/submission-setup.png)
 
@@ -70,8 +71,8 @@ ht-degree: 0%
 在&#x200B;**[!UICONTROL 准备您的包]**&#x200B;下，检查&#x200B;**[!UICONTROL 准备就绪]**。 **[!UICONTROL 准备就绪]**&#x200B;表示您保存的详细信息符合要求。 否则，部分将列出缺少的内容，例如所需的详细信息或成功的生产部署。
 
 1. 阅读&#x200B;**[!UICONTROL 准备]**&#x200B;时发生的情况。 [!DNL LLM Apps]创建包并向已部署的应用程序发送测试请求。 这可能需要几分钟，并且测试请求会显示在应用程序的分析中。
-2. 选择&#x200B;**[!UICONTROL 我知道这将调用我部署的应用程序以准备审阅证据。]** 复选框。
-3. 选择&#x200B;**[!UICONTROL 准备包]**。
+2. Select **[!UICONTROL 我了解这将调用我部署的应用程序来准备审阅证据。]** 复选框。
+3. Select **[!UICONTROL 准备包]**。
 
 ![准备包 — 准备就绪，选中确认复选框，然后准备包](/help/assets/guide-submission/submission-prepare.png)
 
@@ -99,7 +100,7 @@ ht-degree: 0%
 
 ![在提交之前 — 剩余的详细信息、更新详细信息以及包检查](/help/assets/guide-submission/submission-before-submit.png)
 
-如果在准备后更改应用或详细信息，**[!UICONTROL 结果]**&#x200B;将显示自此次运行&#x200B;**以来更改的**&#x200B;应用或输入。 选择&#x200B;**[!UICONTROL 再次准备]**&#x200B;以从当前应用程序创建新包和详细信息。 **[!UICONTROL 运行历史记录]**&#x200B;列出了之前的准备工作。 打开一个不会更改您保存的详细信息。
+如果在准备后更改应用或详细信息，**[!UICONTROL 结果]**&#x200B;将显示自此次运行&#x200B;]**以来更改的**[!UICONTROL &#x200B;应用或输入。 Select **[!UICONTROL 再次准备]**&#x200B;以从当前应用程序创建新包和详细信息。 **[!UICONTROL 运行历史记录]**&#x200B;列出了之前的准备工作。 打开一个不会更改您保存的详细信息。
 
 ## 在OpenAI门户中提交
 

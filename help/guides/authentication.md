@@ -1,9 +1,9 @@
 ---
 title: 使用您自己的身份提供程序验证最终用户
 description: 为您的Adobe LLM应用程序启用最终用户身份验证，以便受支持的LLM平台在调用受保护的操作之前，将用户与您的身份提供程序登录。
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2151'
+source-wordcount: '2161'
 ht-degree: 0%
 ---
 
@@ -54,6 +54,7 @@ ht-degree: 0%
 - OAuth 2.1或OpenID Connect身份提供程序，它发出使用非对称算法签名的&#x200B;**JWT**&#x200B;访问令牌。 不支持不透明令牌和HMAC签名的令牌。 查看[令牌要求](/help/reference/authentication-reference.md#token-requirements)。
 - 管理员访问该身份提供程序以注册API和客户端。
 - 您的应用程序至少部署到了您配置的环境一次。 部署的MCP服务器URL是您的令牌的作用域必须设置的值。
+- 对于具有您自己的存储库的应用程序，具有[更改该应用程序的权限](/help/guides/permissions.md#own-repositories)。 如果应用程序显示&#x200B;**[!UICONTROL 只读]**，请参阅[只读应用程序](/help/guides/permissions.md#read-only)。
 
 ## 复制资源标识符
 
@@ -135,7 +136,7 @@ ht-degree: 0%
 
 >[!NOTE]
 >
->当前运行时支持此混合身份验证行为，已针对版本1.1.5进行验证。 部署较旧的应用程序可能需要运行时更新和重新部署。 某些UI构建仍显示旧版警告，指出克劳德需要对整个连接器进行身份验证。 验证已部署的运行时并使用克劳德当前的&#x200B;**[!UICONTROL 在需要时登录]**&#x200B;选项，而不是依赖警告。
+>当前运行时支持此混合身份验证行为，已针对版本1.1.5进行验证。 部署较旧的应用程序可能需要运行时更新和重新部署。 验证已部署的运行时并使用克劳德当前的&#x200B;**[!UICONTROL 在需要时登录]**&#x200B;选项。
 
 ## 部署更改
 
@@ -210,7 +211,7 @@ module.exports = async ({ signIn }, extra) => {
 
 ### [!DNL ChatGPT]
 
-在&#x200B;**[!UICONTROL 新建插件]**&#x200B;对话框中，设置&#x200B;**[!UICONTROL 身份验证]**&#x200B;以匹配您配置应用程序操作的方式：
+在[chatgpt.com/plugins](https://chatgpt.com/plugins)上，选择&#x200B;**[!UICONTROL 添加]**，然后选择&#x200B;**[!UICONTROL 添加自定义MCP服务器]**。 选择与您配置应用程序操作的方式匹配的身份验证方法：
 
 | 您应用程序的操作 | 选择 |
 |--------------------|--------|
