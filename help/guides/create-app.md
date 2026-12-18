@@ -104,7 +104,7 @@ Adobe在[!DNL GitHub]上托管游乐场应用程序的存储库。 若要使用�
 
 - 在AEM环境中管理应用程序将属于该应用程序的权限：访问其[!DNL Cloud Manager]程序、**开发人员**&#x200B;角色、[!DNL App Builder]权利以及环境中的&#x200B;**AEM管理员**&#x200B;成员资格。 查看[创建和管理应用的权限](/help/guides/permissions.md)。
 - 同一[!DNL Cloud Manager]项目中的两个存储库，一个用于操作处理程序，另一个用于小组件。 空存储库没有问题，包括仅包含自述文件的Git主机的存储库。
-- 两个存储库[都作为专用存储库添加到Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)，所有权已验证，状态为&#x200B;**就绪**。 [!DNL Cloud Manager]必须能够向其写入；只读访问令牌不够。
+- 两个存储库[都作为专用存储库添加到Cloud Manager](https://experienceleague.adobe.com/zh-hans/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)，所有权已验证，状态为&#x200B;**就绪**。 [!DNL Cloud Manager]必须能够向其写入；只读访问令牌不够。
 
 仅列出您自己托管的存储库。 不支持[!DNL Cloud Manager]中由Adobe托管的存储库。
 
